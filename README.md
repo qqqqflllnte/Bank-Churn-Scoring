@@ -1,2 +1,2 @@
-# Bank-Churn-Scoring-
+# Bank-Churn-Scoring
 Информационная система для скоринга оттока клиентов банка
