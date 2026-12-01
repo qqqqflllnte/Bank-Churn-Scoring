@@ -47,7 +47,7 @@
 - **Язык:** Python 3.10+
 - **GUI:** PySide6 (Qt for Python)
 - **База данных:** SQLite3
-- **Обработка данных:** Pandas, NumPy, OpenPyXL
+- **Обработка данных:** OpenPyXL
 - **Искусственный интеллект:** Ollama API, модель `qwen3.5:9b`
 
 ---
