@@ -1,0 +1,31 @@
+<svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<use xlink:href="#stroke0_2_359" fill="#507FA2"/>
+<mask id="stroke1_2_359" maskUnits="userSpaceOnUse" x="52.9998" y="149" width="62" height="118" fill="black">
+<rect fill="white" x="52.9998" y="149" width="62" height="118"/>
+<use xlink:href="#stroke0_2_359"/>
+</mask>
+<path d="M65.9998 152H102C107.523 152 112 156.477 112 162V254C112 259.523 107.523 264 102 264H65.9998C60.4769 264 55.9998 259.523 55.9998 254V162C55.9998 156.477 60.4769 152 65.9998 152Z" stroke-width="4.4" stroke-linejoin="round" stroke="#F5F8FA" mask="url(#stroke1_2_359)"/>
+<use xlink:href="#stroke2_2_359" fill="#598BAB"/>
+<mask id="stroke3_2_359" maskUnits="userSpaceOnUse" x="129" y="101" width="62" height="166" fill="black">
+<rect fill="white" x="129" y="101" width="62" height="166"/>
+<use xlink:href="#stroke2_2_359"/>
+</mask>
+<path d="M142 104H178C183.523 104 188 108.477 188 114V254C188 259.523 183.523 264 178 264H142C136.477 264 132 259.523 132 254V114C132 108.477 136.477 104 142 104Z" stroke-width="4.4" stroke-linejoin="round" stroke="#F5F8FA" mask="url(#stroke3_2_359)"/>
+<use xlink:href="#stroke4_2_359" fill="#6396B4"/>
+<mask id="stroke5_2_359" maskUnits="userSpaceOnUse" x="205" y="53.0001" width="62" height="214" fill="black">
+<rect fill="white" x="205" y="53.0001" width="62" height="214"/>
+<use xlink:href="#stroke4_2_359"/>
+</mask>
+<path d="M218 56.0001H254C259.523 56.0001 264 60.4772 264 66.0001V254C264 259.523 259.523 264 254 264H218C212.477 264 208 259.523 208 254V66.0001C208 60.4772 212.477 56.0001 218 56.0001Z" stroke-width="4.4" stroke-linejoin="round" stroke="#F5F8FA" mask="url(#stroke5_2_359)"/>
+<path d="M42.8571 217.143L242.857 100L228.571 77.1429L300 80.0001L268.571 142.857L257.143 120L57.1428 240L42.8571 217.143Z" fill="#25867C"/>
+<mask id="stroke6_2_359" maskUnits="userSpaceOnUse" x="39.8571" y="74.1429" width="264" height="169" fill="black">
+<rect fill="white" x="39.8571" y="74.1429" width="264" height="169"/>
+<path d="M42.8571 217.143L242.857 100L228.571 77.1429L300 80.0001L268.571 142.857L257.143 120L57.1428 240L42.8571 217.143Z"/>
+</mask>
+<path d="M42.8571 217.143L242.857 100L228.571 77.1429L300 80.0001L268.571 142.857L257.143 120L57.1428 240L42.8571 217.143Z" stroke-width="6" stroke-linejoin="round" stroke="white" mask="url(#stroke6_2_359)"/>
+<defs>
+<path id="stroke0_2_359" d="M102 152H65.9998C60.4769 152 55.9998 156.477 55.9998 162V254C55.9998 259.523 60.4769 264 65.9998 264H102C107.523 264 112 259.523 112 254V162C112 156.477 107.523 152 102 152Z"/>
+<path id="stroke2_2_359" d="M178 104H142C136.477 104 132 108.477 132 114V254C132 259.523 136.477 264 142 264H178C183.523 264 188 259.523 188 254V114C188 108.477 183.523 104 178 104Z"/>
+<path id="stroke4_2_359" d="M254 56.0001H218C212.477 56.0001 208 60.4772 208 66.0001V254C208 259.523 212.477 264 218 264H254C259.523 264 264 259.523 264 254V66.0001C264 60.4772 259.523 56.0001 254 56.0001Z"/>
+</defs>
+</svg>

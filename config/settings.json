@@ -1,0 +1,8 @@
+{
+    "frequency": 0.5,
+    "periodicity": 0.25,
+    "regularity": 0.25,
+    "target_txns": 12.0,
+    "high_risk": 60.0,
+    "medium_risk": 35.0
+}

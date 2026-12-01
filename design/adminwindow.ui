@@ -1,0 +1,1830 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>admin_window</class>
+ <widget class="QMainWindow" name="admin_window">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1020</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1020</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1020</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: rgb(40, 40, 40);</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QStackedWidget" name="stackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>70</y>
+      <width>1021</width>
+      <height>601</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(50, 50, 50);
+</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::NoFrame</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <property name="currentIndex">
+     <number>2</number>
+    </property>
+    <widget class="QWidget" name="dataimportpage">
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>60</y>
+        <width>470</width>
+        <height>56</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="labellayout">
+       <property name="spacing">
+        <number>2</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="autoFillBackground">
+          <bool>false</bool>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">background-color: rgba(68, 68, 68, 0);
+border: none;
+font: 9pt bold &quot;Segoe UI Black&quot;;
+color: rgb(110, 110, 110);</string>
+         </property>
+         <property name="text">
+          <string>Поддерживаемые файлы: .csv (разделённые запятой, точкой с запятой).</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_2">
+         <property name="autoFillBackground">
+          <bool>false</bool>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">background-color: rgba(68, 68, 68, 0);
+border: 0px solid;
+font: 9pt bold &quot;Segoe UI Black&quot;;
+color: rgb(110, 110, 110);</string>
+         </property>
+         <property name="text">
+          <string>Необходимые столбцы: customer_id, name, txn_date, amount, txn_type, txn_ref.</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_3">
+         <property name="autoFillBackground">
+          <bool>false</bool>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">background-color: rgba(68, 68, 68, 0);
+border: 0px solid;
+font: 9pt bold &quot;Segoe UI Black&quot;;
+color: rgb(110, 110, 110);</string>
+         </property>
+         <property name="text">
+          <string>После загрузки файла, нажмите &quot;Запустить скоринг&quot; для подсчёта риска оттока.</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>130</y>
+        <width>981</width>
+        <height>391</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="tablelayout">
+       <item>
+        <widget class="QLabel" name="historylabel">
+         <property name="styleSheet">
+          <string notr="true">background-color: rgba(68, 68, 68, 0);
+font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
+         </property>
+         <property name="text">
+          <string>История загрузок:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="historytable"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>10</y>
+        <width>281</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <widget class="QPushButton" name="loadfilebtn">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="layoutDirection">
+          <enum>Qt::LayoutDirection::LeftToRight</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+         </property>
+         <property name="text">
+          <string>Загрузить файл</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="startscoringbtn">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="layoutDirection">
+          <enum>Qt::LayoutDirection::LeftToRight</enum>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+         </property>
+         <property name="text">
+          <string>Запустить скоринг</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="scoringpage">
+     <widget class="QGroupBox" name="weights">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>10</y>
+        <width>981</width>
+        <height>161</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color:none;</string>
+      </property>
+      <property name="title">
+       <string>Вес критериев</string>
+      </property>
+      <widget class="QWidget" name="layoutWidget">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>20</y>
+         <width>961</width>
+         <height>131</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <item>
+           <widget class="QLabel" name="freqlabel">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="text">
+             <string>Частота транзакций (в месяц):</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDoubleSpinBox" name="frequencyweight">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="maximum">
+             <double>1.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.100000000000000</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QLabel" name="perlabel">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="text">
+             <string>Периодичность (соблюдение ритма соблюдение привычного ритма)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDoubleSpinBox" name="periodicityweight">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="maximum">
+             <double>1.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.100000000000000</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_4">
+          <item>
+           <widget class="QLabel" name="reglabel">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="text">
+             <string>Регулярность (стабильные интервалы между активностью)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDoubleSpinBox" name="regularityweight">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="maximum">
+             <double>1.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.100000000000000</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+     <widget class="QGroupBox" name="parametrs">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>190</y>
+        <width>981</width>
+        <height>161</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color:none;</string>
+      </property>
+      <property name="title">
+       <string>Параметры</string>
+      </property>
+      <widget class="QWidget" name="layoutWidget">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>20</y>
+         <width>961</width>
+         <height>131</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_5">
+          <item>
+           <widget class="QLabel" name="targetlabel">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="text">
+             <string>Целевое количество транзакций в месяц:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDoubleSpinBox" name="targetamountweight">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="maximum">
+             <double>1000.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>1.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>8.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_6">
+          <item>
+           <widget class="QLabel" name="highrisklabel">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="text">
+             <string>Высокий риск, если балл &gt;=</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDoubleSpinBox" name="ifhightrisk">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="maximum">
+             <double>100.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>1.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>60.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_7">
+          <item>
+           <widget class="QLabel" name="mediumrisklabel">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="text">
+             <string>Средний риск, если балл &gt;=</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDoubleSpinBox" name="ifmediumrisk">
+            <property name="styleSheet">
+             <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+            </property>
+            <property name="maximum">
+             <double>100.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>1.000000000000000</double>
+            </property>
+            <property name="value">
+             <double>35.000000000000000</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+     <widget class="QPushButton" name="savesettingsbtn">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>360</y>
+        <width>141</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Сохранить настройки</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="setdefbtn">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>360</y>
+        <width>181</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Установить по умолчанию</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="customerspage">
+     <widget class="QGroupBox" name="filters">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>10</y>
+        <width>981</width>
+        <height>91</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color:none;</string>
+      </property>
+      <property name="title">
+       <string>Фильтры</string>
+      </property>
+      <widget class="QWidget" name="layoutWidget">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>20</y>
+         <width>961</width>
+         <height>26</height>
+        </rect>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayout_8">
+        <item>
+         <widget class="QLabel" name="risklabel">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 5px</string>
+          </property>
+          <property name="text">
+           <string>Риск:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="highcheck">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 10px;
+padding-left: 10px;
+</string>
+          </property>
+          <property name="text">
+           <string>Высокий</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+          <property name="tristate">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="mediumcheck">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 10px</string>
+          </property>
+          <property name="text">
+           <string>Средний</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="lowcheck">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 25px</string>
+          </property>
+          <property name="text">
+           <string>Низкий</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="searchlabel">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+          </property>
+          <property name="text">
+           <string>Поиск:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="customersearch">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+          <property name="placeholderText">
+           <string>ID клиента или имя</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="layoutWidget_4">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>50</y>
+         <width>961</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayout_12">
+        <item>
+         <widget class="QLabel" name="label_11">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 5px</string>
+          </property>
+          <property name="text">
+           <string>Сумма</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_18">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+paddint-left: 5px</string>
+          </property>
+          <property name="text">
+           <string>от</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="totalfrom">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>100</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="specialValueText">
+           <string>любая</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_19">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-left: 5px</string>
+          </property>
+          <property name="text">
+           <string>до</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="totalto">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>15</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>100</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="baseSize">
+           <size>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="specialValueText">
+           <string>любая</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="lastactivitycheck">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 5px;
+padding-left: 10px;
+</string>
+          </property>
+          <property name="text">
+           <string>Последняя активность</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+          <property name="tristate">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_20">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-left:5px;
+padding-right:0px</string>
+          </property>
+          <property name="text">
+           <string>c</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDateEdit" name="datefrom">
+          <property name="displayFormat">
+           <string>yyyy-MM-dd</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_21">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-left: 4px</string>
+          </property>
+          <property name="text">
+           <string>по</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDateEdit" name="dateto_3">
+          <property name="displayFormat">
+           <string>yyyy-MM-dd</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="applybtn_2">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::LeftToRight</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+          </property>
+          <property name="text">
+           <string>Применить</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="resetbtn_2">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::LeftToRight</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+          </property>
+          <property name="text">
+           <string>Сбросить</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+     <widget class="QTableWidget" name="customerstable">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>110</y>
+        <width>981</width>
+        <height>381</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="transactionbtn">
+      <property name="geometry">
+       <rect>
+        <x>800</x>
+        <y>500</y>
+        <width>91</width>
+        <height>21</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Транзакции</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="exportbtn">
+      <property name="geometry">
+       <rect>
+        <x>900</x>
+        <y>500</y>
+        <width>101</width>
+        <height>21</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Экспорт в .xlsx</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="riskreportspage">
+     <widget class="QGroupBox" name="filters_2">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>10</y>
+        <width>981</width>
+        <height>91</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color:none;</string>
+      </property>
+      <property name="title">
+       <string>Фильтры</string>
+      </property>
+      <widget class="QWidget" name="layoutWidget_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>20</y>
+         <width>961</width>
+         <height>26</height>
+        </rect>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayout_10">
+        <item>
+         <widget class="QLabel" name="risklabel_2">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 5px</string>
+          </property>
+          <property name="text">
+           <string>Риск:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="highcheck_2">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 10px;
+padding-left: 10px;
+</string>
+          </property>
+          <property name="text">
+           <string>Высокий</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+          <property name="tristate">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="mediumcheck_2">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 10px</string>
+          </property>
+          <property name="text">
+           <string>Средний</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="lowcheck_2">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 25px</string>
+          </property>
+          <property name="text">
+           <string>Низкий</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="searchlabel_2">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+          </property>
+          <property name="text">
+           <string>Поиск:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="customersearch_2">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;</string>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+          <property name="placeholderText">
+           <string>ID клиента или имя</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="layoutWidget_3">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>50</y>
+         <width>961</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayout_11">
+        <item>
+         <widget class="QLabel" name="label_10">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 5px</string>
+          </property>
+          <property name="text">
+           <string>Сумма</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_12">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+paddint-left: 5px</string>
+          </property>
+          <property name="text">
+           <string>от</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="totalfrom_2">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>100</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="specialValueText">
+           <string>любая</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_13">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-left: 5px</string>
+          </property>
+          <property name="text">
+           <string>до</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="totalto_2">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>15</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>100</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="baseSize">
+           <size>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="specialValueText">
+           <string>любая</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="lastactivitycheck_2">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-right: 5px;
+padding-left: 10px;
+</string>
+          </property>
+          <property name="text">
+           <string>Последняя активность</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+          <property name="tristate">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_14">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-left:5px;
+padding-right:0px</string>
+          </property>
+          <property name="text">
+           <string>c</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDateEdit" name="datefrom_2">
+          <property name="displayFormat">
+           <string>yyyy-MM-dd</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_15">
+          <property name="styleSheet">
+           <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+padding-left: 4px</string>
+          </property>
+          <property name="text">
+           <string>по</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDateEdit" name="dateto_2">
+          <property name="displayFormat">
+           <string>yyyy-MM-dd</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="applybtn">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::LeftToRight</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+          </property>
+          <property name="text">
+           <string>Применить</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="resetbtn">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LayoutDirection::LeftToRight</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+          </property>
+          <property name="text">
+           <string>Сбросить</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+     <widget class="QLabel" name="label_16">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>100</y>
+        <width>211</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+background-color: rgba(68, 68, 68, 0);</string>
+      </property>
+      <property name="text">
+       <string>Клиенты по группам риска:</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="customerstable_2">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>120</y>
+        <width>981</width>
+        <height>371</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="exportbtn_2">
+      <property name="geometry">
+       <rect>
+        <x>900</x>
+        <y>500</y>
+        <width>101</width>
+        <height>21</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Экспорт в .xlsx</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="administrationpage">
+     <widget class="QLabel" name="label_17">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>10</y>
+        <width>211</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 9pt bold &quot;Segoe UI Black&quot;;
+background-color: rgba(68, 68, 68, 0);</string>
+      </property>
+      <property name="text">
+       <string>Пользователи и права доступа:</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="adduserbtn">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>40</y>
+        <width>161</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Добавить пользователя</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="edituserbtn">
+      <property name="geometry">
+       <rect>
+        <x>190</x>
+        <y>40</y>
+        <width>161</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Изменить пользователя</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="reserpassbtn">
+      <property name="geometry">
+       <rect>
+        <x>360</x>
+        <y>40</y>
+        <width>131</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Сбросить пароль</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="deleteuserbtn">
+      <property name="geometry">
+       <rect>
+        <x>500</x>
+        <y>40</y>
+        <width>151</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(59, 59, 59);
+border-radius: 5px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+border: 1px solid rgb(65,65,65)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+      </property>
+      <property name="text">
+       <string>Удалить пользователя</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="userstable">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>80</y>
+        <width>981</width>
+        <height>441</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QPushButton" name="dataimportwindow">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>40</y>
+      <width>121</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: rgb(40, 40, 40);
+border-radius: 5px;
+padding-bottom: 10px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+color: rgb(200, 200, 200);
+border: 1.4px solid rgb(60,60,60)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:checked{
+background-color: rgb(69, 69, 69);
+color: rgb(255, 255, 255);
+}</string>
+    </property>
+    <property name="text">
+     <string>Загрузить данные</string>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
+    </property>
+    <attribute name="buttonGroup">
+     <string notr="true">buttonGroup</string>
+    </attribute>
+   </widget>
+   <widget class="QPushButton" name="scoringwindow">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>40</y>
+      <width>91</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: rgb(40, 40, 40);
+border-radius: 5px;
+padding-bottom: 10px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+color: rgb(200, 200, 200);
+border: 1.4px solid rgb(60,60,60)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:checked{
+background-color: rgb(69, 69, 69);
+color: rgb(255, 255, 255);
+}</string>
+    </property>
+    <property name="text">
+     <string>Скоринг</string>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <attribute name="buttonGroup">
+     <string notr="true">buttonGroup</string>
+    </attribute>
+   </widget>
+   <widget class="QPushButton" name="customerswindow">
+    <property name="geometry">
+     <rect>
+      <x>210</x>
+      <y>40</y>
+      <width>91</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: rgb(40, 40, 40);
+border-radius: 5px;
+padding-bottom: 10px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+color: rgb(200, 200, 200);
+border: 1.4px solid rgb(60,60,60)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:checked{
+background-color: rgb(69, 69, 69);
+color: rgb(255, 255, 255);
+}</string>
+    </property>
+    <property name="text">
+     <string>Клиенты</string>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <attribute name="buttonGroup">
+     <string notr="true">buttonGroup</string>
+    </attribute>
+   </widget>
+   <widget class="QPushButton" name="riskreportswindow">
+    <property name="geometry">
+     <rect>
+      <x>300</x>
+      <y>40</y>
+      <width>71</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: rgb(40, 40, 40);
+border-radius: 5px;
+padding-bottom: 10px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+color: rgb(200, 200, 200);
+border: 1.4px solid rgb(60,60,60)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:checked{
+background-color: rgb(69, 69, 69);
+color: rgb(255, 255, 255);
+}</string>
+    </property>
+    <property name="text">
+     <string>Отчёт</string>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <attribute name="buttonGroup">
+     <string notr="true">buttonGroup</string>
+    </attribute>
+   </widget>
+   <widget class="QPushButton" name="adminwindow">
+    <property name="geometry">
+     <rect>
+      <x>370</x>
+      <y>40</y>
+      <width>131</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: rgb(40, 40, 40);
+border-radius: 5px;
+padding-bottom: 10px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+color: rgb(200, 200, 200);
+border: 1.4px solid rgb(60,60,60)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:checked{
+background-color: rgb(69, 69, 69);
+color: rgb(255, 255, 255);
+}</string>
+    </property>
+    <property name="text">
+     <string>Админ</string>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <attribute name="buttonGroup">
+     <string notr="true">buttonGroup</string>
+    </attribute>
+   </widget>
+   <widget class="QPushButton" name="accountbtn">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>91</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: rgba(59, 59, 59, 0);
+border-radius: 5px;
+font: 11pt &quot;Microsoft YaHei UI&quot;;
+
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+    </property>
+    <property name="text">
+     <string>Аккаунт</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="aiwindow">
+    <property name="geometry">
+     <rect>
+      <x>890</x>
+      <y>40</y>
+      <width>131</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: rgb(40, 40, 40);
+border-radius: 5px;
+padding-bottom: 10px;
+font: 9pt &quot;Microsoft YaHei UI&quot;;
+color: rgb(200, 200, 200);
+border: 1.4px solid rgb(60,60,60)
+}
+
+QPushButton:hover{
+background-color: rgb(64, 64, 64);
+color: rgb(255,255,255)
+}
+
+QPushButton:checked{
+background-color: rgb(69, 69, 69);
+color: rgb(255, 255, 255);
+}
+
+QPushButton:pressed{
+background-color: rgb(69, 69, 69);
+}</string>
+    </property>
+    <property name="text">
+     <string>ИИ-ассистент</string>
+    </property>
+    <property name="checkable">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <zorder>aiwindow</zorder>
+   <zorder>riskreportswindow</zorder>
+   <zorder>scoringwindow</zorder>
+   <zorder>dataimportwindow</zorder>
+   <zorder>adminwindow</zorder>
+   <zorder>customerswindow</zorder>
+   <zorder>stackedWidget</zorder>
+   <zorder>accountbtn</zorder>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+ <buttongroups>
+  <buttongroup name="buttonGroup"/>
+ </buttongroups>
+</ui>
