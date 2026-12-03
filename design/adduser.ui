@@ -26,7 +26,7 @@
    <string>Dialog</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(40, 40, 40);</string>
+   <string notr="true">background-color: white;</string>
   </property>
   <widget class="QPushButton" name="cancel">
    <property name="geometry">
@@ -48,20 +48,23 @@
    </property>
    <property name="styleSheet">
     <string notr="true">QPushButton{
-background-color: rgb(59, 59, 59);
+background-color: rgb(169, 208, 255);
 border-radius: 5px;
-font: 9pt &quot;Microsoft YaHei UI&quot;;
-border: 1px solid rgb(65,65,65)
+padding: 5px;
+
+font: 10pt &quot;Roboto&quot;;
+color: rgb(0,0,0);
 }
 
 QPushButton:hover{
-background-color: rgb(64, 64, 64);
-color: rgb(255,255,255)
+background-color: rgb(149, 188, 235);
 }
 
 QPushButton:pressed{
-background-color: rgb(69, 69, 69);
-}</string>
+background-color: rgb(129, 168, 215);
+}
+
+</string>
    </property>
    <property name="text">
     <string>Отмена</string>
@@ -87,26 +90,29 @@ background-color: rgb(69, 69, 69);
    </property>
    <property name="styleSheet">
     <string notr="true">QPushButton{
-background-color: rgb(59, 59, 59);
+background-color: rgb(169, 208, 255);
 border-radius: 5px;
-font: 9pt &quot;Microsoft YaHei UI&quot;;
-border: 1px solid rgb(65,65,65)
+padding: 5px;
+
+font: 10pt &quot;Roboto&quot;;
+color: rgb(0,0,0);
 }
 
 QPushButton:hover{
-background-color: rgb(64, 64, 64);
-color: rgb(255,255,255)
+background-color: rgb(149, 188, 235);
 }
 
 QPushButton:pressed{
-background-color: rgb(69, 69, 69);
-}</string>
+background-color: rgb(129, 168, 215);
+}
+
+</string>
    </property>
    <property name="text">
     <string>Добавить</string>
    </property>
   </widget>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
     <rect>
      <x>10</x>
@@ -122,7 +128,8 @@ background-color: rgb(69, 69, 69);
        <widget class="QLabel" name="label">
         <property name="styleSheet">
          <string notr="true">background-color: rgba(68, 68, 68, 0);
-font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
+font: 11pt &quot;Roboto light&quot;;
+color: black;</string>
         </property>
         <property name="text">
          <string>Имя пользователя (Логин):</string>
@@ -131,6 +138,13 @@ font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
       </item>
       <item>
        <widget class="QLineEdit" name="nameinput">
+        <property name="styleSheet">
+         <string notr="true">
+background-color: rgba(68, 68, 68, 0);
+font: 11pt &quot;Roboto light&quot;;
+color: black;
+</string>
+        </property>
         <property name="placeholderText">
          <string>anton</string>
         </property>
@@ -144,7 +158,8 @@ font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
        <widget class="QLabel" name="label_2">
         <property name="styleSheet">
          <string notr="true">background-color: rgba(68, 68, 68, 0);
-font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
+font: 11pt &quot;Roboto light&quot;;
+color: black;</string>
         </property>
         <property name="text">
          <string>Пароль:</string>
@@ -159,6 +174,13 @@ font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
+        <property name="styleSheet">
+         <string notr="true">
+background-color: rgba(68, 68, 68, 0);
+font: 11pt &quot;Roboto light&quot;;
+color: black;
+</string>
+        </property>
         <property name="placeholderText">
          <string>123qwertyuiop</string>
         </property>
@@ -172,7 +194,8 @@ font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
        <widget class="QLabel" name="label_3">
         <property name="styleSheet">
          <string notr="true">background-color: rgba(68, 68, 68, 0);
-font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
+font: 11pt &quot;Roboto light&quot;;
+color: black;</string>
         </property>
         <property name="text">
          <string>Роль:</string>
@@ -186,6 +209,21 @@ font: 9pt &quot;Microsoft YaHei UI&quot;;</string>
           <horstretch>0</horstretch>
           <verstretch>0</verstretch>
          </sizepolicy>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    color: black;
+}
+
+QComboBox QAbstractItemView {
+    background-color: white;    
+    color: black; 
+    border: 1px solid #3498db;
+    selection-background-color: #3498db;
+    selection-color: #ffffff; 
+    outline: 0px;     
+}
+</string>
         </property>
         <item>
          <property name="text">

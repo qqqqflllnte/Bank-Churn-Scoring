@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'aichat.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.12.0
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -23,43 +23,47 @@ class Ui_AiChat(object):
     def setupUi(self, AiChat):
         if not AiChat.objectName():
             AiChat.setObjectName(u"AiChat")
-        AiChat.resize(500, 600)
-        AiChat.setMinimumSize(QSize(500, 600))
-        AiChat.setMaximumSize(QSize(500, 600))
-        AiChat.setStyleSheet(u"background-color: rgb(40, 40, 40);")
+        AiChat.resize(500, 900)
+        AiChat.setMinimumSize(QSize(500, 900))
+        AiChat.setMaximumSize(QSize(500, 900))
+        AiChat.setStyleSheet(u"background-color: white")
         self.inputmsg = QLineEdit(AiChat)
         self.inputmsg.setObjectName(u"inputmsg")
-        self.inputmsg.setGeometry(QRect(10, 560, 441, 31))
-        self.inputmsg.setStyleSheet(u"border: 1px solid;\n"
-"border-color: rgb(140, 140, 140);\n"
-"border-radius: 5px")
+        self.inputmsg.setGeometry(QRect(10, 860, 441, 31))
+        self.inputmsg.setStyleSheet(u"border: 1px solid rgb(169, 208, 255);;\n"
+"border-radius:12px;\n"
+"color:black;\n"
+"")
         self.sendmsgbtn = QPushButton(AiChat)
         self.sendmsgbtn.setObjectName(u"sendmsgbtn")
-        self.sendmsgbtn.setGeometry(QRect(460, 560, 31, 31))
+        self.sendmsgbtn.setGeometry(QRect(460, 860, 31, 31))
         self.sendmsgbtn.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(59, 59, 59);\n"
+"background-color: rgb(169, 208, 255);\n"
 "border-radius: 5px;\n"
-"font: 9pt \"Microsoft YaHei UI\";\n"
-"border: 1px solid rgb(65,65,65)\n"
+"padding: 5px;\n"
+"\n"
+"font: 10pt \"Roboto\";\n"
+"color: rgb(0,0,0);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(64, 64, 64);\n"
-"color: rgb(255,255,255)\n"
+"background-color: rgb(149, 188, 235);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(69, 69, 69);\n"
-"}")
+"background-color: rgb(129, 168, 215);\n"
+"}\n"
+"\n"
+"")
         icon = QIcon()
-        icon.addFile(u":/res/send_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        icon.addFile(u":/res/send_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         self.sendmsgbtn.setIcon(icon)
         self.listWidget = QListWidget(AiChat)
         self.listWidget.setObjectName(u"listWidget")
-        self.listWidget.setGeometry(QRect(10, 10, 481, 541))
+        self.listWidget.setGeometry(QRect(10, 10, 481, 841))
         self.listWidget.setStyleSheet(u"border: 1px solid;\n"
-"border-color: rgb(140, 140, 140);\n"
-"border-radius: 5px")
+"border: 1px solid rgb(169, 208, 255);;\n"
+"border-radius:12px;")
 
         self.retranslateUi(AiChat)
 

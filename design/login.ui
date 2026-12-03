@@ -9,8 +9,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>600</width>
-    <height>400</height>
+    <width>800</width>
+    <height>600</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -21,29 +21,29 @@
   </property>
   <property name="minimumSize">
    <size>
-    <width>600</width>
-    <height>400</height>
+    <width>800</width>
+    <height>600</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>600</width>
-    <height>400</height>
+    <width>800</width>
+    <height>600</height>
    </size>
   </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(40, 40, 40);</string>
+   <string notr="true">background-color: white</string>
   </property>
   <widget class="QLabel" name="Logo">
    <property name="geometry">
     <rect>
-     <x>350</x>
-     <y>100</y>
-     <width>220</width>
-     <height>220</height>
+     <x>450</x>
+     <y>140</y>
+     <width>341</width>
+     <height>331</height>
     </rect>
    </property>
    <property name="styleSheet">
@@ -53,7 +53,7 @@
     <string/>
    </property>
    <property name="pixmap">
-    <pixmap resource="images/resources.qrc">:/res/Logo.svg</pixmap>
+    <pixmap resource="../images/resources.qrc">:/res/Logo.svg</pixmap>
    </property>
    <property name="scaledContents">
     <bool>true</bool>
@@ -63,17 +63,86 @@
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>120</y>
-     <width>281</width>
-     <height>171</height>
+     <y>30</y>
+     <width>381</width>
+     <height>101</height>
     </rect>
    </property>
-   <layout class="QVBoxLayout" name="LoginEntry">
+   <layout class="QVBoxLayout" name="Names">
     <item>
-     <widget class="QLabel" name="LoginLabel">
+     <widget class="QLabel" name="Name">
+      <property name="font">
+       <font>
+        <family>13 Roboto Medium</family>
+        <pointsize>32</pointsize>
+        <italic>false</italic>
+        <bold>false</bold>
+        <underline>false</underline>
+        <strikeout>false</strikeout>
+       </font>
+      </property>
       <property name="styleSheet">
        <string notr="true">background-color: rgba(68, 68, 68, 0);
-font: 11pt &quot;Microsoft YaHei UI&quot;;</string>
+font: 32pt bold &quot;Roboto Medium&quot;;
+color: rgb(0, 0, 0);</string>
+      </property>
+      <property name="text">
+       <string>Вектор</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="Desc">
+      <property name="font">
+       <font>
+        <family>Roboto light</family>
+        <pointsize>24</pointsize>
+        <italic>false</italic>
+        <bold>false</bold>
+        <underline>false</underline>
+        <strikeout>false</strikeout>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgba(68, 68, 68, 0);
+font: 24pt &quot;Roboto light&quot;;
+color: rgb(0, 0, 0);</string>
+      </property>
+      <property name="text">
+       <string>Скоринг оттока клиентов</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QWidget" name="">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>200</y>
+     <width>401</width>
+     <height>231</height>
+    </rect>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="LoginLabel">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgba(68, 68, 68, 0);
+font: 11pt &quot;Roboto light&quot;;
+color: black;</string>
       </property>
       <property name="text">
        <string>Логин</string>
@@ -83,14 +152,28 @@ font: 11pt &quot;Microsoft YaHei UI&quot;;</string>
     <item>
      <widget class="QLineEdit" name="Login_input">
       <property name="sizePolicy">
-       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
         <horstretch>0</horstretch>
         <verstretch>0</verstretch>
        </sizepolicy>
       </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>35</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>35</height>
+       </size>
+      </property>
       <property name="styleSheet">
-       <string notr="true">background-color: rgb(59, 59, 59);
-border-radius: 5px;</string>
+       <string notr="true">background-color: rgb(169, 208, 255);
+border-radius: 5px;
+color: rgb(0,0,0);
+font: 10pt &quot;Roboto light&quot;;</string>
       </property>
       <property name="placeholderText">
        <string>analyst</string>
@@ -99,9 +182,23 @@ border-radius: 5px;</string>
     </item>
     <item>
      <widget class="QLabel" name="PasswordLabel">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>20</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>20</height>
+       </size>
+      </property>
       <property name="styleSheet">
-       <string notr="true">background-color: rgba(68, 68, 68);
-font: 11pt &quot;Microsoft YaHei UI&quot;;</string>
+       <string notr="true">background-color: rgba(68, 68, 68, 0);
+font: 11pt &quot;Roboto light&quot;;
+color: black;
+padding-up:10px</string>
       </property>
       <property name="text">
        <string>Пароль</string>
@@ -111,14 +208,28 @@ font: 11pt &quot;Microsoft YaHei UI&quot;;</string>
     <item>
      <widget class="QLineEdit" name="Password_input">
       <property name="sizePolicy">
-       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
         <horstretch>0</horstretch>
         <verstretch>0</verstretch>
        </sizepolicy>
       </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>35</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>35</height>
+       </size>
+      </property>
       <property name="styleSheet">
-       <string notr="true">background-color: rgb(59, 59, 59);
-border-radius: 5px</string>
+       <string notr="true">background-color: rgb(169, 208, 255);
+border-radius: 5px;
+color: rgb(0,0,0);
+font: 10pt &quot;Roboto light&quot;;</string>
       </property>
       <property name="echoMode">
        <enum>QLineEdit::EchoMode::Password</enum>
@@ -130,22 +241,43 @@ border-radius: 5px</string>
     </item>
     <item>
      <widget class="QPushButton" name="LoginButton">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>40</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>500</width>
+        <height>50</height>
+       </size>
+      </property>
       <property name="styleSheet">
        <string notr="true">QPushButton{
-background-color: rgb(59, 59, 59);
+background-color: rgb(169, 208, 255);
 border-radius: 5px;
 padding: 5px;
 margin-top: 11px;
-font: 10pt &quot;Microsoft YaHei UI&quot;;
+font: 10pt &quot;Roboto&quot;;
+color: rgb(0,0,0);
 }
 
 QPushButton:hover{
-background-color: rgb(64, 64, 64);
+background-color: rgb(149, 188, 235);
 }
 
 QPushButton:pressed{
-background-color: rgb(69, 69, 69);
-}</string>
+background-color: rgb(129, 168, 215);
+}
+
+</string>
       </property>
       <property name="text">
        <string>Войти</string>
@@ -154,64 +286,10 @@ background-color: rgb(69, 69, 69);
     </item>
    </layout>
   </widget>
-  <widget class="QWidget" name="layoutWidget">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>10</y>
-     <width>191</width>
-     <height>66</height>
-    </rect>
-   </property>
-   <layout class="QVBoxLayout" name="Names">
-    <item>
-     <widget class="QLabel" name="Name">
-      <property name="font">
-       <font>
-        <family>13 Segoe UI Black</family>
-        <pointsize>24</pointsize>
-        <italic>false</italic>
-        <bold>false</bold>
-        <underline>false</underline>
-        <strikeout>false</strikeout>
-       </font>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">background-color: rgba(68, 68, 68, 0);
-font: 24pt bold &quot;Segoe UI Black&quot;;</string>
-      </property>
-      <property name="text">
-       <string>Вектор</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QLabel" name="Desc">
-      <property name="font">
-       <font>
-        <family>13 Segoe UI Black</family>
-        <pointsize>12</pointsize>
-        <italic>false</italic>
-        <bold>false</bold>
-        <underline>false</underline>
-        <strikeout>false</strikeout>
-       </font>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">background-color: rgba(68, 68, 68, 0);
-font: 12pt bold &quot;Segoe UI Black&quot;;
-color: rgb(203, 203, 203);</string>
-      </property>
-      <property name="text">
-       <string>Скоринг оттока клиентов</string>
-      </property>
-     </widget>
-    </item>
-   </layout>
-  </widget>
  </widget>
  <resources>
-  <include location="images/resources.qrc"/>
+  <include location="../images/resources.qrc"/>
+  <include location="../images/resources.qrc"/>
  </resources>
  <connections/>
 </ui>

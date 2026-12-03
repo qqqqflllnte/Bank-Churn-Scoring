@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'adduser.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.12.0
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -26,7 +26,7 @@ class Ui_Dialog(object):
         Dialog.resize(300, 200)
         Dialog.setMinimumSize(QSize(300, 200))
         Dialog.setMaximumSize(QSize(300, 200))
-        Dialog.setStyleSheet(u"background-color: rgb(40, 40, 40);")
+        Dialog.setStyleSheet(u"background-color: white;")
         self.cancel = QPushButton(Dialog)
         self.cancel.setObjectName(u"cancel")
         self.cancel.setGeometry(QRect(10, 150, 121, 31))
@@ -37,20 +37,23 @@ class Ui_Dialog(object):
         self.cancel.setSizePolicy(sizePolicy)
         self.cancel.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.cancel.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(59, 59, 59);\n"
+"background-color: rgb(169, 208, 255);\n"
 "border-radius: 5px;\n"
-"font: 9pt \"Microsoft YaHei UI\";\n"
-"border: 1px solid rgb(65,65,65)\n"
+"padding: 5px;\n"
+"\n"
+"font: 10pt \"Roboto\";\n"
+"color: rgb(0,0,0);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(64, 64, 64);\n"
-"color: rgb(255,255,255)\n"
+"background-color: rgb(149, 188, 235);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(69, 69, 69);\n"
-"}")
+"background-color: rgb(129, 168, 215);\n"
+"}\n"
+"\n"
+"")
         self.addbtn = QPushButton(Dialog)
         self.addbtn.setObjectName(u"addbtn")
         self.addbtn.setGeometry(QRect(160, 150, 131, 31))
@@ -58,37 +61,46 @@ class Ui_Dialog(object):
         self.addbtn.setSizePolicy(sizePolicy)
         self.addbtn.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.addbtn.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(59, 59, 59);\n"
+"background-color: rgb(169, 208, 255);\n"
 "border-radius: 5px;\n"
-"font: 9pt \"Microsoft YaHei UI\";\n"
-"border: 1px solid rgb(65,65,65)\n"
+"padding: 5px;\n"
+"\n"
+"font: 10pt \"Roboto\";\n"
+"color: rgb(0,0,0);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(64, 64, 64);\n"
-"color: rgb(255,255,255)\n"
+"background-color: rgb(149, 188, 235);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(69, 69, 69);\n"
-"}")
-        self.widget = QWidget(Dialog)
-        self.widget.setObjectName(u"widget")
-        self.widget.setGeometry(QRect(10, 10, 281, 121))
-        self.verticalLayout = QVBoxLayout(self.widget)
+"background-color: rgb(129, 168, 215);\n"
+"}\n"
+"\n"
+"")
+        self.layoutWidget = QWidget(Dialog)
+        self.layoutWidget.setObjectName(u"layoutWidget")
+        self.layoutWidget.setGeometry(QRect(10, 10, 281, 121))
+        self.verticalLayout = QVBoxLayout(self.layoutWidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.verticalLayout.setContentsMargins(0, 0, 0, 0)
         self.horizontalLayout = QHBoxLayout()
         self.horizontalLayout.setObjectName(u"horizontalLayout")
-        self.label = QLabel(self.widget)
+        self.label = QLabel(self.layoutWidget)
         self.label.setObjectName(u"label")
         self.label.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
-"font: 9pt \"Microsoft YaHei UI\";")
+"font: 11pt \"Roboto light\";\n"
+"color: black;")
 
         self.horizontalLayout.addWidget(self.label)
 
-        self.nameinput = QLineEdit(self.widget)
+        self.nameinput = QLineEdit(self.layoutWidget)
         self.nameinput.setObjectName(u"nameinput")
+        self.nameinput.setStyleSheet(u"\n"
+"background-color: rgba(68, 68, 68, 0);\n"
+"font: 11pt \"Roboto light\";\n"
+"color: black;\n"
+"")
 
         self.horizontalLayout.addWidget(self.nameinput)
 
@@ -97,20 +109,26 @@ class Ui_Dialog(object):
 
         self.horizontalLayout_2 = QHBoxLayout()
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
-        self.label_2 = QLabel(self.widget)
+        self.label_2 = QLabel(self.layoutWidget)
         self.label_2.setObjectName(u"label_2")
         self.label_2.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
-"font: 9pt \"Microsoft YaHei UI\";")
+"font: 11pt \"Roboto light\";\n"
+"color: black;")
 
         self.horizontalLayout_2.addWidget(self.label_2)
 
-        self.passwordinput = QLineEdit(self.widget)
+        self.passwordinput = QLineEdit(self.layoutWidget)
         self.passwordinput.setObjectName(u"passwordinput")
         sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
         sizePolicy1.setHorizontalStretch(0)
         sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.passwordinput.sizePolicy().hasHeightForWidth())
         self.passwordinput.setSizePolicy(sizePolicy1)
+        self.passwordinput.setStyleSheet(u"\n"
+"background-color: rgba(68, 68, 68, 0);\n"
+"font: 11pt \"Roboto light\";\n"
+"color: black;\n"
+"")
 
         self.horizontalLayout_2.addWidget(self.passwordinput)
 
@@ -119,20 +137,34 @@ class Ui_Dialog(object):
 
         self.horizontalLayout_3 = QHBoxLayout()
         self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
-        self.label_3 = QLabel(self.widget)
+        self.label_3 = QLabel(self.layoutWidget)
         self.label_3.setObjectName(u"label_3")
         self.label_3.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
-"font: 9pt \"Microsoft YaHei UI\";")
+"font: 11pt \"Roboto light\";\n"
+"color: black;")
 
         self.horizontalLayout_3.addWidget(self.label_3)
 
-        self.roles = QComboBox(self.widget)
+        self.roles = QComboBox(self.layoutWidget)
         self.roles.addItem("")
         self.roles.addItem("")
         self.roles.addItem("")
         self.roles.setObjectName(u"roles")
         sizePolicy1.setHeightForWidth(self.roles.sizePolicy().hasHeightForWidth())
         self.roles.setSizePolicy(sizePolicy1)
+        self.roles.setStyleSheet(u"QComboBox {\n"
+"    color: black;\n"
+"}\n"
+"\n"
+"QComboBox QAbstractItemView {\n"
+"    background-color: white;    \n"
+"    color: black; \n"
+"    border: 1px solid #3498db;\n"
+"    selection-background-color: #3498db;\n"
+"    selection-color: #ffffff; \n"
+"    outline: 0px;     \n"
+"}\n"
+"")
 
         self.horizontalLayout_3.addWidget(self.roles)
 
