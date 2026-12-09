@@ -15,11 +15,12 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QDateEdit,
-    QDoubleSpinBox, QFrame, QGroupBox, QHBoxLayout,
-    QHeaderView, QLabel, QLineEdit, QMainWindow,
-    QPushButton, QSizePolicy, QStackedWidget, QTableWidget,
-    QTableWidgetItem, QWidget)
+from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QButtonGroup, QCheckBox,
+    QDateEdit, QDoubleSpinBox, QFrame, QGroupBox,
+    QHBoxLayout, QHeaderView, QLabel, QLineEdit,
+    QMainWindow, QPushButton, QSizePolicy, QStackedWidget,
+    QTableWidget, QTableWidgetItem, QWidget)
+import resources_rc
 
 class Ui_admin_window(object):
     def setupUi(self, admin_window):
@@ -28,37 +29,48 @@ class Ui_admin_window(object):
         admin_window.resize(1600, 900)
         admin_window.setMinimumSize(QSize(1600, 900))
         admin_window.setMaximumSize(QSize(1600, 900))
-        admin_window.setStyleSheet(u"background-color: rgb(229, 251, 255);")
+        admin_window.setStyleSheet(u"\n"
+"background-color: rgb(240, 245, 246);\n"
+"color:black;")
         self.centralwidget = QWidget(admin_window)
         self.centralwidget.setObjectName(u"centralwidget")
+        self.centralwidget.setStyleSheet(u"QWidget#centralWidget {\n"
+"    background-color: rgb(241, 243, 245);\n"
+"}")
         self.stackedWidget = QStackedWidget(self.centralwidget)
         self.stackedWidget.setObjectName(u"stackedWidget")
-        self.stackedWidget.setGeometry(QRect(0, 70, 1601, 821))
-        self.stackedWidget.setStyleSheet(u"background-color: rgb(255, 255, 255);")
+        self.stackedWidget.setGeometry(QRect(220, 80, 1381, 821))
+        self.stackedWidget.setStyleSheet(u"\n"
+"background-color: rgb(255, 255, 255);\n"
+"")
         self.stackedWidget.setFrameShape(QFrame.Shape.NoFrame)
         self.stackedWidget.setFrameShadow(QFrame.Shadow.Raised)
         self.customerspage = QWidget()
         self.customerspage.setObjectName(u"customerspage")
         self.filters = QGroupBox(self.customerspage)
         self.filters.setObjectName(u"filters")
-        self.filters.setGeometry(QRect(20, 10, 1561, 91))
+        self.filters.setGeometry(QRect(20, 10, 1341, 91))
         self.filters.setStyleSheet(u"QGroupBox {\n"
-"    border: 2px solid #3498db;\n"
+"    border: 1px solid rgb(220, 225, 227);\n"
 "    border-radius: 6px;\n"
-"    margin-top: 10px;\n"
-"	color:black;\n"
+"    margin-top: 12px;\n"
+"    padding-top: 20px;\n"
+"    font-weight: bold;\n"
+"    color: rgb(33, 37, 41);\n"
 "	font: 11pt \"Roboto medium\";\n"
 "}\n"
 "\n"
 "QGroupBox::title {\n"
 "    subcontrol-origin: margin;\n"
 "    subcontrol-position: top left;\n"
-"    left: 10px;\n"
-"    padding: 0 5px;\n"
-"}")
+"    padding: 0 8px;\n"
+"    color: rgb(13, 110, 108); \n"
+"    font-size: 13px;\n"
+"}\n"
+"")
         self.layoutWidget = QWidget(self.filters)
         self.layoutWidget.setObjectName(u"layoutWidget")
-        self.layoutWidget.setGeometry(QRect(10, 20, 1541, 30))
+        self.layoutWidget.setGeometry(QRect(10, 20, 1321, 31))
         self.horizontalLayout_8 = QHBoxLayout(self.layoutWidget)
         self.horizontalLayout_8.setObjectName(u"horizontalLayout_8")
         self.horizontalLayout_8.setContentsMargins(0, 0, 0, 0)
@@ -74,25 +86,30 @@ class Ui_admin_window(object):
         self.highcheck = QCheckBox(self.layoutWidget)
         self.highcheck.setObjectName(u"highcheck")
         self.highcheck.setStyleSheet(u"QCheckBox {\n"
-"    color: black;\n"
-"    spacing: 8px;   \n"
-"	font: 10pt \"Roboto light\";\n"
-"	padding-right:15px;\n"
+"    color: rgb(33, 37, 41);\n"
+"	font: 11pt \"Roboto light\";\n"
+"    spacing: 8px;\n"
+"	padding-right: 20px;\n"
+"\n"
 "}\n"
+"\n"
 "QCheckBox::indicator {\n"
 "    width: 18px;\n"
 "    height: 18px;\n"
-"    border: 2px solid rgb(169, 208, 255);\n"
-"    border-radius: 4px;\n"
-"    background-color: transparent;\n"
+"    border: 1.5px solid rgb(200, 207, 210);\n"
+"    border-radius: 3px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QCheckBox::indicator:hover {\n"
+"    background-color: rgb(230, 237, 239);\n"
+"    border-color: rgb(13, 110, 108);\n"
 "}\n"
 "\n"
 "QCheckBox::indicator:checked {\n"
-"    background-color: rgb(169, 208, 255);\n"
-"    border-color: rgb(169, 208, 255);\n"
-"    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));\n"
-"}\n"
-"")
+"    border-color: rgb(13, 110, 108);\n"
+"    image: url(:/res/check.svg); \n"
+"}")
         self.highcheck.setChecked(True)
         self.highcheck.setTristate(False)
 
@@ -101,25 +118,30 @@ class Ui_admin_window(object):
         self.mediumcheck = QCheckBox(self.layoutWidget)
         self.mediumcheck.setObjectName(u"mediumcheck")
         self.mediumcheck.setStyleSheet(u"QCheckBox {\n"
-"    color: black;\n"
-"    spacing: 8px;   \n"
-"	font: 10pt \"Roboto light\";\n"
-"	padding-right:15px;\n"
+"    color: rgb(33, 37, 41);\n"
+"	font: 11pt \"Roboto light\";\n"
+"    spacing: 8px;\n"
+"	padding-right: 20px;\n"
+"\n"
 "}\n"
+"\n"
 "QCheckBox::indicator {\n"
 "    width: 18px;\n"
 "    height: 18px;\n"
-"    border: 2px solid rgb(169, 208, 255);\n"
-"    border-radius: 4px;\n"
-"    background-color: transparent;\n"
+"    border: 1.5px solid rgb(200, 207, 210);\n"
+"    border-radius: 3px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QCheckBox::indicator:hover {\n"
+"    background-color: rgb(230, 237, 239);\n"
+"    border-color: rgb(13, 110, 108);\n"
 "}\n"
 "\n"
 "QCheckBox::indicator:checked {\n"
-"    background-color: rgb(169, 208, 255);\n"
-"    border-color: rgb(169, 208, 255);\n"
-"    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));\n"
-"}\n"
-"")
+"    border-color: rgb(13, 110, 108);\n"
+"    image: url(:/res/check.svg); \n"
+"}")
         self.mediumcheck.setChecked(True)
 
         self.horizontalLayout_8.addWidget(self.mediumcheck)
@@ -127,25 +149,30 @@ class Ui_admin_window(object):
         self.lowcheck = QCheckBox(self.layoutWidget)
         self.lowcheck.setObjectName(u"lowcheck")
         self.lowcheck.setStyleSheet(u"QCheckBox {\n"
-"    color: black;\n"
-"    spacing: 8px;   \n"
-"	font: 10pt \"Roboto light\";\n"
-"	padding-right: 33px;\n"
+"    color: rgb(33, 37, 41);\n"
+"	font: 11pt \"Roboto light\";\n"
+"    spacing: 8px;\n"
+"	padding-right: 20px;\n"
+"\n"
 "}\n"
+"\n"
 "QCheckBox::indicator {\n"
 "    width: 18px;\n"
 "    height: 18px;\n"
-"    border: 2px solid rgb(169, 208, 255);\n"
-"    border-radius: 4px;\n"
-"    background-color: transparent;\n"
+"    border: 1.5px solid rgb(200, 207, 210);\n"
+"    border-radius: 3px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QCheckBox::indicator:hover {\n"
+"    background-color: rgb(230, 237, 239);\n"
+"    border-color: rgb(13, 110, 108);\n"
 "}\n"
 "\n"
 "QCheckBox::indicator:checked {\n"
-"    background-color: rgb(169, 208, 255);\n"
-"    border-color: rgb(169, 208, 255);\n"
-"    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));\n"
-"}\n"
-"")
+"    border-color: rgb(13, 110, 108);\n"
+"    image: url(:/res/check.svg); \n"
+"}")
         self.lowcheck.setChecked(True)
 
         self.horizontalLayout_8.addWidget(self.lowcheck)
@@ -165,15 +192,16 @@ class Ui_admin_window(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.customersearch.sizePolicy().hasHeightForWidth())
         self.customersearch.setSizePolicy(sizePolicy)
-        self.customersearch.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
+        self.customersearch.setStyleSheet(u"\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"")
 
         self.horizontalLayout_8.addWidget(self.customersearch)
 
         self.layoutWidget_4 = QWidget(self.filters)
         self.layoutWidget_4.setObjectName(u"layoutWidget_4")
-        self.layoutWidget_4.setGeometry(QRect(10, 50, 1541, 31))
+        self.layoutWidget_4.setGeometry(QRect(10, 50, 1321, 31))
         self.horizontalLayout_12 = QHBoxLayout(self.layoutWidget_4)
         self.horizontalLayout_12.setObjectName(u"horizontalLayout_12")
         self.horizontalLayout_12.setContentsMargins(0, 0, 0, 0)
@@ -188,7 +216,8 @@ class Ui_admin_window(object):
         self.label_11.setMaximumSize(QSize(50, 16777215))
         self.label_11.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"border:none;")
 
         self.horizontalLayout_12.addWidget(self.label_11)
 
@@ -198,7 +227,8 @@ class Ui_admin_window(object):
         self.label_18.setSizePolicy(sizePolicy1)
         self.label_18.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"border:none;")
 
         self.horizontalLayout_12.addWidget(self.label_18)
 
@@ -210,7 +240,8 @@ class Ui_admin_window(object):
         self.totalfrom.setMaximumSize(QSize(150, 16777215))
         self.totalfrom.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"")
 
         self.horizontalLayout_12.addWidget(self.totalfrom)
 
@@ -223,7 +254,8 @@ class Ui_admin_window(object):
         self.label_19.setSizePolicy(sizePolicy2)
         self.label_19.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"border:none;")
 
         self.horizontalLayout_12.addWidget(self.label_19)
 
@@ -236,7 +268,8 @@ class Ui_admin_window(object):
         self.totalto.setBaseSize(QSize(0, 0))
         self.totalto.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"")
 
         self.horizontalLayout_12.addWidget(self.totalto)
 
@@ -245,25 +278,30 @@ class Ui_admin_window(object):
         sizePolicy1.setHeightForWidth(self.lastactivitycheck.sizePolicy().hasHeightForWidth())
         self.lastactivitycheck.setSizePolicy(sizePolicy1)
         self.lastactivitycheck.setStyleSheet(u"QCheckBox {\n"
-"    color: black;\n"
-"    spacing: 8px;   \n"
+"    color: rgb(33, 37, 41);\n"
 "	font: 11pt \"Roboto light\";\n"
-"	padding-right:15px;\n"
+"    spacing: 8px;\n"
+"	padding-right: 10px;\n"
+"	padding-left: 50px;\n"
 "}\n"
+"\n"
 "QCheckBox::indicator {\n"
 "    width: 18px;\n"
 "    height: 18px;\n"
-"    border: 2px solid rgb(169, 208, 255);\n"
-"    border-radius: 4px;\n"
-"    background-color: transparent;\n"
+"    border: 1.5px solid rgb(200, 207, 210);\n"
+"    border-radius: 3px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QCheckBox::indicator:hover {\n"
+"    background-color: rgb(230, 237, 239);\n"
+"    border-color: rgb(13, 110, 108);\n"
 "}\n"
 "\n"
 "QCheckBox::indicator:checked {\n"
-"    background-color: rgb(169, 208, 255);\n"
-"    border-color: rgb(169, 208, 255);\n"
-"    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));\n"
-"}\n"
-"")
+"    border-color: rgb(13, 110, 108);\n"
+"    image: url(:/res/check.svg); \n"
+"}")
         self.lastactivitycheck.setChecked(True)
         self.lastactivitycheck.setTristate(False)
 
@@ -276,7 +314,8 @@ class Ui_admin_window(object):
         self.label_20.setMinimumSize(QSize(1, 0))
         self.label_20.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"border:none;")
 
         self.horizontalLayout_12.addWidget(self.label_20)
 
@@ -284,9 +323,11 @@ class Ui_admin_window(object):
         self.datefrom.setObjectName(u"datefrom")
         sizePolicy1.setHeightForWidth(self.datefrom.sizePolicy().hasHeightForWidth())
         self.datefrom.setSizePolicy(sizePolicy1)
-        self.datefrom.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
+        self.datefrom.setStyleSheet(u"\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"")
+        self.datefrom.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.UpDownArrows)
 
         self.horizontalLayout_12.addWidget(self.datefrom)
 
@@ -299,7 +340,8 @@ class Ui_admin_window(object):
         self.label_21.setSizePolicy(sizePolicy3)
         self.label_21.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"border:none;")
 
         self.horizontalLayout_12.addWidget(self.label_21)
 
@@ -307,9 +349,11 @@ class Ui_admin_window(object):
         self.dateto_3.setObjectName(u"dateto_3")
         sizePolicy1.setHeightForWidth(self.dateto_3.sizePolicy().hasHeightForWidth())
         self.dateto_3.setSizePolicy(sizePolicy1)
-        self.dateto_3.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
+        self.dateto_3.setStyleSheet(u"\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"")
+        self.dateto_3.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.UpDownArrows)
 
         self.horizontalLayout_12.addWidget(self.dateto_3)
 
@@ -323,20 +367,19 @@ class Ui_admin_window(object):
         self.applybtn_2.setMinimumSize(QSize(100, 0))
         self.applybtn_2.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.applybtn_2.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")
@@ -350,20 +393,19 @@ class Ui_admin_window(object):
         self.resetbtn_2.setMinimumSize(QSize(100, 0))
         self.resetbtn_2.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.resetbtn_2.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")
@@ -372,12 +414,35 @@ class Ui_admin_window(object):
 
         self.customerstable = QTableWidget(self.customerspage)
         self.customerstable.setObjectName(u"customerstable")
-        self.customerstable.setGeometry(QRect(20, 110, 1561, 671))
-        self.customerstable.setStyleSheet(u"border: 1px solid rgb(169, 208, 255);;\n"
-"border-radius:12px;")
+        self.customerstable.setGeometry(QRect(20, 110, 1341, 661))
+        self.customerstable.setStyleSheet(u"QTableWidget {\n"
+"    border: 1px solid rgb(220, 225, 227);\n"
+"    border-radius: 6px;\n"
+"    gridline-color: rgb(230, 235, 237);\n"
+"    color: rgb(33, 37, 41);\n"
+"}\n"
+"\n"
+"QTableWidget::item:selected {\n"
+"    background-color: rgb(220, 225, 227); \n"
+"    color: rgb(33, 37, 41);\n"
+"    border: none;\n"
+"}\n"
+"\n"
+"QTableWidget::item {\n"
+"    padding: 8px;\n"
+"}\n"
+"\n"
+"QHeaderView::section {\n"
+"    background-color: rgb(240, 245, 246);\n"
+"    color: rgb(33, 37, 41);\n"
+"    padding: 10px;\n"
+"    border: none;\n"
+"    border-bottom: 2px solid rgb(13, 110, 108);\n"
+"    font-weight: bold;\n"
+"}")
         self.transactionbtn = QPushButton(self.customerspage)
         self.transactionbtn.setObjectName(u"transactionbtn")
-        self.transactionbtn.setGeometry(QRect(1370, 790, 101, 31))
+        self.transactionbtn.setGeometry(QRect(1150, 780, 101, 31))
         sizePolicy5 = QSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
         sizePolicy5.setHorizontalStretch(0)
         sizePolicy5.setVerticalStretch(0)
@@ -385,44 +450,42 @@ class Ui_admin_window(object):
         self.transactionbtn.setSizePolicy(sizePolicy5)
         self.transactionbtn.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.transactionbtn.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")
         self.exportbtn = QPushButton(self.customerspage)
         self.exportbtn.setObjectName(u"exportbtn")
-        self.exportbtn.setGeometry(QRect(1480, 790, 101, 31))
+        self.exportbtn.setGeometry(QRect(1260, 780, 101, 31))
         sizePolicy5.setHeightForWidth(self.exportbtn.sizePolicy().hasHeightForWidth())
         self.exportbtn.setSizePolicy(sizePolicy5)
         self.exportbtn.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.exportbtn.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")
@@ -437,53 +500,79 @@ class Ui_admin_window(object):
 "color: black;")
         self.customerstable_2 = QTableWidget(self.riskreportspage)
         self.customerstable_2.setObjectName(u"customerstable_2")
-        self.customerstable_2.setGeometry(QRect(20, 130, 1561, 651))
-        self.customerstable_2.setStyleSheet(u"border: 1px solid rgb(169, 208, 255);;\n"
-"border-radius:12px;")
+        self.customerstable_2.setGeometry(QRect(20, 130, 1341, 641))
+        self.customerstable_2.setStyleSheet(u"QTableWidget {\n"
+"    border: 1px solid rgb(220, 225, 227);\n"
+"    border-radius: 6px;\n"
+"    gridline-color: rgb(230, 235, 237);\n"
+"    color: rgb(33, 37, 41);\n"
+"}\n"
+"\n"
+"QTableWidget::item:selected {\n"
+"    background-color: rgb(220, 225, 227); \n"
+"    color: rgb(33, 37, 41);\n"
+"    border: none;\n"
+"}\n"
+"\n"
+"QTableWidget::item {\n"
+"    padding: 8px;\n"
+"}\n"
+"\n"
+"QHeaderView::section {\n"
+"    background-color: rgb(240, 245, 246);\n"
+"    color: rgb(33, 37, 41);\n"
+"    padding: 10px;\n"
+"    border: none;\n"
+"    border-bottom: 2px solid rgb(13, 110, 108);\n"
+"    font-weight: bold;\n"
+"}")
         self.exportbtn_2 = QPushButton(self.riskreportspage)
         self.exportbtn_2.setObjectName(u"exportbtn_2")
-        self.exportbtn_2.setGeometry(QRect(1480, 790, 101, 31))
+        self.exportbtn_2.setGeometry(QRect(1260, 780, 101, 31))
         sizePolicy5.setHeightForWidth(self.exportbtn_2.sizePolicy().hasHeightForWidth())
         self.exportbtn_2.setSizePolicy(sizePolicy5)
         self.exportbtn_2.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.exportbtn_2.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")
         self.filters_2 = QGroupBox(self.riskreportspage)
         self.filters_2.setObjectName(u"filters_2")
-        self.filters_2.setGeometry(QRect(20, 10, 1561, 91))
+        self.filters_2.setGeometry(QRect(20, 10, 1341, 91))
         self.filters_2.setStyleSheet(u"QGroupBox {\n"
-"    border: 2px solid #3498db;\n"
+"    border: 1px solid rgb(220, 225, 227);\n"
 "    border-radius: 6px;\n"
-"    margin-top: 10px;\n"
-"	color:black;\n"
+"    margin-top: 12px;\n"
+"    padding-top: 20px;\n"
+"    font-weight: bold;\n"
+"    color: rgb(33, 37, 41);\n"
 "	font: 11pt \"Roboto medium\";\n"
 "}\n"
 "\n"
 "QGroupBox::title {\n"
 "    subcontrol-origin: margin;\n"
 "    subcontrol-position: top left;\n"
-"    left: 10px;\n"
-"    padding: 0 5px;\n"
-"}")
+"    padding: 0 8px;\n"
+"    color: rgb(13, 110, 108); \n"
+"    font-size: 13px;\n"
+"}\n"
+"")
         self.layoutWidget_2 = QWidget(self.filters_2)
         self.layoutWidget_2.setObjectName(u"layoutWidget_2")
-        self.layoutWidget_2.setGeometry(QRect(10, 20, 1541, 30))
+        self.layoutWidget_2.setGeometry(QRect(10, 20, 1321, 31))
         self.horizontalLayout_9 = QHBoxLayout(self.layoutWidget_2)
         self.horizontalLayout_9.setObjectName(u"horizontalLayout_9")
         self.horizontalLayout_9.setContentsMargins(0, 0, 0, 0)
@@ -499,25 +588,30 @@ class Ui_admin_window(object):
         self.highcheck_2 = QCheckBox(self.layoutWidget_2)
         self.highcheck_2.setObjectName(u"highcheck_2")
         self.highcheck_2.setStyleSheet(u"QCheckBox {\n"
-"    color: black;\n"
-"    spacing: 8px;   \n"
-"	font: 10pt \"Roboto light\";\n"
-"	padding-right:15px;\n"
+"    color: rgb(33, 37, 41);\n"
+"	font: 11pt \"Roboto light\";\n"
+"    spacing: 8px;\n"
+"	padding-right: 20px;\n"
+"\n"
 "}\n"
+"\n"
 "QCheckBox::indicator {\n"
 "    width: 18px;\n"
 "    height: 18px;\n"
-"    border: 2px solid rgb(169, 208, 255);\n"
-"    border-radius: 4px;\n"
-"    background-color: transparent;\n"
+"    border: 1.5px solid rgb(200, 207, 210);\n"
+"    border-radius: 3px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QCheckBox::indicator:hover {\n"
+"    background-color: rgb(230, 237, 239);\n"
+"    border-color: rgb(13, 110, 108);\n"
 "}\n"
 "\n"
 "QCheckBox::indicator:checked {\n"
-"    background-color: rgb(169, 208, 255);\n"
-"    border-color: rgb(169, 208, 255);\n"
-"    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));\n"
-"}\n"
-"")
+"    border-color: rgb(13, 110, 108);\n"
+"    image: url(:/res/check.svg); \n"
+"}")
         self.highcheck_2.setChecked(True)
         self.highcheck_2.setTristate(False)
 
@@ -526,25 +620,30 @@ class Ui_admin_window(object):
         self.mediumcheck_2 = QCheckBox(self.layoutWidget_2)
         self.mediumcheck_2.setObjectName(u"mediumcheck_2")
         self.mediumcheck_2.setStyleSheet(u"QCheckBox {\n"
-"    color: black;\n"
-"    spacing: 8px;   \n"
-"	font: 10pt \"Roboto light\";\n"
-"	padding-right:15px;\n"
+"    color: rgb(33, 37, 41);\n"
+"	font: 11pt \"Roboto light\";\n"
+"    spacing: 8px;\n"
+"	padding-right: 20px;\n"
+"\n"
 "}\n"
+"\n"
 "QCheckBox::indicator {\n"
 "    width: 18px;\n"
 "    height: 18px;\n"
-"    border: 2px solid rgb(169, 208, 255);\n"
-"    border-radius: 4px;\n"
-"    background-color: transparent;\n"
+"    border: 1.5px solid rgb(200, 207, 210);\n"
+"    border-radius: 3px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QCheckBox::indicator:hover {\n"
+"    background-color: rgb(230, 237, 239);\n"
+"    border-color: rgb(13, 110, 108);\n"
 "}\n"
 "\n"
 "QCheckBox::indicator:checked {\n"
-"    background-color: rgb(169, 208, 255);\n"
-"    border-color: rgb(169, 208, 255);\n"
-"    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));\n"
-"}\n"
-"")
+"    border-color: rgb(13, 110, 108);\n"
+"    image: url(:/res/check.svg); \n"
+"}")
         self.mediumcheck_2.setChecked(True)
 
         self.horizontalLayout_9.addWidget(self.mediumcheck_2)
@@ -552,25 +651,30 @@ class Ui_admin_window(object):
         self.lowcheck_2 = QCheckBox(self.layoutWidget_2)
         self.lowcheck_2.setObjectName(u"lowcheck_2")
         self.lowcheck_2.setStyleSheet(u"QCheckBox {\n"
-"    color: black;\n"
-"    spacing: 8px;   \n"
-"	font: 10pt \"Roboto light\";\n"
-"	padding-right: 33px;\n"
+"    color: rgb(33, 37, 41);\n"
+"	font: 11pt \"Roboto light\";\n"
+"    spacing: 8px;\n"
+"	padding-right: 20px;\n"
+"\n"
 "}\n"
+"\n"
 "QCheckBox::indicator {\n"
 "    width: 18px;\n"
 "    height: 18px;\n"
-"    border: 2px solid rgb(169, 208, 255);\n"
-"    border-radius: 4px;\n"
-"    background-color: transparent;\n"
+"    border: 1.5px solid rgb(200, 207, 210);\n"
+"    border-radius: 3px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QCheckBox::indicator:hover {\n"
+"    background-color: rgb(230, 237, 239);\n"
+"    border-color: rgb(13, 110, 108);\n"
 "}\n"
 "\n"
 "QCheckBox::indicator:checked {\n"
-"    background-color: rgb(169, 208, 255);\n"
-"    border-color: rgb(169, 208, 255);\n"
-"    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));\n"
-"}\n"
-"")
+"    border-color: rgb(13, 110, 108);\n"
+"    image: url(:/res/check.svg); \n"
+"}")
         self.lowcheck_2.setChecked(True)
 
         self.horizontalLayout_9.addWidget(self.lowcheck_2)
@@ -595,7 +699,7 @@ class Ui_admin_window(object):
 
         self.layoutWidget_5 = QWidget(self.filters_2)
         self.layoutWidget_5.setObjectName(u"layoutWidget_5")
-        self.layoutWidget_5.setGeometry(QRect(10, 50, 1541, 31))
+        self.layoutWidget_5.setGeometry(QRect(10, 50, 1321, 31))
         self.horizontalLayout_13 = QHBoxLayout(self.layoutWidget_5)
         self.horizontalLayout_13.setObjectName(u"horizontalLayout_13")
         self.horizontalLayout_13.setContentsMargins(0, 0, 0, 0)
@@ -652,7 +756,8 @@ class Ui_admin_window(object):
         self.totalto_2.setBaseSize(QSize(0, 0))
         self.totalto_2.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
 "font: 11pt \"Roboto light\";\n"
-"color: black;")
+"color: black;\n"
+"padding-right: 50px;")
 
         self.horizontalLayout_13.addWidget(self.totalto_2)
 
@@ -661,25 +766,30 @@ class Ui_admin_window(object):
         sizePolicy1.setHeightForWidth(self.lastactivitycheck_2.sizePolicy().hasHeightForWidth())
         self.lastactivitycheck_2.setSizePolicy(sizePolicy1)
         self.lastactivitycheck_2.setStyleSheet(u"QCheckBox {\n"
-"    color: black;\n"
-"    spacing: 8px;   \n"
+"    color: rgb(33, 37, 41);\n"
 "	font: 11pt \"Roboto light\";\n"
-"	padding-right:15px;\n"
+"    spacing: 8px;\n"
+"	padding-right: 10px;\n"
+"	padding-left: 50px;\n"
 "}\n"
+"\n"
 "QCheckBox::indicator {\n"
 "    width: 18px;\n"
 "    height: 18px;\n"
-"    border: 2px solid rgb(169, 208, 255);\n"
-"    border-radius: 4px;\n"
-"    background-color: transparent;\n"
+"    border: 1.5px solid rgb(200, 207, 210);\n"
+"    border-radius: 3px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QCheckBox::indicator:hover {\n"
+"    background-color: rgb(230, 237, 239);\n"
+"    border-color: rgb(13, 110, 108);\n"
 "}\n"
 "\n"
 "QCheckBox::indicator:checked {\n"
-"    background-color: rgb(169, 208, 255);\n"
-"    border-color: rgb(169, 208, 255);\n"
-"    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));\n"
-"}\n"
-"")
+"    border-color: rgb(13, 110, 108);\n"
+"    image: url(:/res/check.svg); \n"
+"}")
         self.lastactivitycheck_2.setChecked(True)
         self.lastactivitycheck_2.setTristate(False)
 
@@ -733,20 +843,19 @@ class Ui_admin_window(object):
         self.applybtn_3.setMinimumSize(QSize(100, 0))
         self.applybtn_3.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.applybtn_3.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")
@@ -760,20 +869,19 @@ class Ui_admin_window(object):
         self.resetbtn_3.setMinimumSize(QSize(100, 0))
         self.resetbtn_3.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.resetbtn_3.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")
@@ -786,95 +894,151 @@ class Ui_admin_window(object):
         self.buttonGroup.setObjectName(u"buttonGroup")
         self.buttonGroup.addButton(self.customerswindow)
         self.customerswindow.setObjectName(u"customerswindow")
-        self.customerswindow.setGeometry(QRect(20, 30, 101, 51))
+        self.customerswindow.setGeometry(QRect(20, 100, 191, 51))
         self.customerswindow.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.customerswindow.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
-"padding-bottom: 10px;\n"
+"padding: 5px;\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
-"\n"
-"\n"
 "QPushButton:checked{\n"
-"background-color: rgb(169, 208, 255);\n"
-"color: rgb(0, 0, 0);\n"
+"background-color: rgb(63, 160, 158);\n"
+"color: rgb(255, 255, 255);\n"
 "}")
+        icon = QIcon()
+        icon.addFile(u":/res/clients.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.customerswindow.setIcon(icon)
         self.customerswindow.setCheckable(True)
         self.riskreportswindow = QPushButton(self.centralwidget)
         self.buttonGroup.addButton(self.riskreportswindow)
         self.riskreportswindow.setObjectName(u"riskreportswindow")
-        self.riskreportswindow.setGeometry(QRect(130, 30, 101, 51))
+        self.riskreportswindow.setGeometry(QRect(20, 170, 191, 51))
         self.riskreportswindow.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.riskreportswindow.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
-"padding-bottom: 10px;\n"
+"padding: 5px;\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
-"\n"
-"\n"
 "QPushButton:checked{\n"
-"background-color: rgb(169, 208, 255);\n"
-"color: rgb(0, 0, 0);\n"
+"background-color: rgb(63, 160, 158);\n"
+"color: rgb(255, 255, 255);\n"
 "}")
+        icon1 = QIcon()
+        icon1.addFile(u":/res/otchet.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.riskreportswindow.setIcon(icon1)
         self.riskreportswindow.setCheckable(True)
         self.aiwindow = QPushButton(self.centralwidget)
         self.aiwindow.setObjectName(u"aiwindow")
-        self.aiwindow.setGeometry(QRect(1460, 30, 131, 51))
+        self.aiwindow.setGeometry(QRect(20, 830, 191, 51))
         self.aiwindow.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.aiwindow.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
-"padding-bottom: 10px;\n"
+"padding: 5px;\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
+"QPushButton:checked{\n"
+"background-color: rgb(63, 160, 158);\n"
+"color: rgb(255, 255, 255);\n"
+"}")
+        icon2 = QIcon()
+        icon2.addFile(u":/res/ai.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.aiwindow.setIcon(icon2)
+        self.aiwindow.setCheckable(False)
+        self.frame = QFrame(self.centralwidget)
+        self.frame.setObjectName(u"frame")
+        self.frame.setGeometry(QRect(-10, 0, 1721, 81))
+        self.frame.setAutoFillBackground(False)
+        self.frame.setStyleSheet(u"QFrame#frame {\n"
+"    background-color: rgb(255, 255, 255);\n"
+"    border: 1px solid rgb(220, 225, 227);\n"
+"    border-radius: 6px;\n"
+"}")
+        self.frame.setFrameShape(QFrame.Shape.StyledPanel)
+        self.frame.setFrameShadow(QFrame.Shadow.Raised)
+        self.name = QLabel(self.frame)
+        self.name.setObjectName(u"name")
+        self.name.setGeometry(QRect(70, 20, 511, 41))
+        self.name.setStyleSheet(u"background-color: rgba(68, 68, 68, 0);\n"
+"font: 20pt \"Roboto medium\";\n"
+"color: black;\n"
+"")
+        self.Logo = QLabel(self.frame)
+        self.Logo.setObjectName(u"Logo")
+        self.Logo.setGeometry(QRect(20, 20, 41, 41))
+        self.Logo.setStyleSheet(u"background-color: rgba(255, 255, 255, 0);")
+        self.Logo.setPixmap(QPixmap(u":/res/Logo.svg"))
+        self.Logo.setScaledContents(True)
+        self.logout_btn = QPushButton(self.frame)
+        self.logout_btn.setObjectName(u"logout_btn")
+        self.logout_btn.setGeometry(QRect(1560, 20, 41, 41))
+        self.logout_btn.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+        self.logout_btn.setStyleSheet(u"QPushButton{\n"
+"background-color: rgb(13, 110, 108);\n"
+"border-radius: 5px;\n"
+"padding: 5px;\n"
+"font: 10pt \"Roboto\";\n"
+"color: rgb(255, 255,255);\n"
+"}\n"
 "\n"
+"QPushButton:hover{\n"
+"background-color: rgb(23, 120, 118);\n"
+"}\n"
+"\n"
+"QPushButton:pressed{\n"
+"background-color: rgb(43, 140, 138);\n"
+"}\n"
 "\n"
 "QPushButton:checked{\n"
-"background-color: rgb(169, 208, 255);\n"
-"color: rgb(0, 0, 0);\n"
+"background-color: rgb(63, 160, 158);\n"
+"color: rgb(255, 255, 255);\n"
 "}")
-        self.aiwindow.setCheckable(False)
+        icon3 = QIcon()
+        icon3.addFile(u":/res/logout.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.logout_btn.setIcon(icon3)
+        self.logout_btn.setCheckable(False)
         admin_window.setCentralWidget(self.centralwidget)
         self.riskreportswindow.raise_()
         self.customerswindow.raise_()
         self.aiwindow.raise_()
         self.stackedWidget.raise_()
+        self.frame.raise_()
 
         self.retranslateUi(admin_window)
 
-        self.stackedWidget.setCurrentIndex(0)
+        self.stackedWidget.setCurrentIndex(1)
 
 
         QMetaObject.connectSlotsByName(admin_window)
@@ -929,5 +1093,8 @@ class Ui_admin_window(object):
         self.customerswindow.setText(QCoreApplication.translate("admin_window", u"\u041a\u043b\u0438\u0435\u043d\u0442\u044b", None))
         self.riskreportswindow.setText(QCoreApplication.translate("admin_window", u"\u041e\u0442\u0447\u0451\u0442", None))
         self.aiwindow.setText(QCoreApplication.translate("admin_window", u"\u0418\u0418-\u0430\u0441\u0441\u0438\u0441\u0442\u0435\u043d\u0442", None))
+        self.name.setText(QCoreApplication.translate("admin_window", u"\u0421\u043a\u043e\u0440\u0438\u043d\u0433 \u0438 \u043e\u0446\u0435\u043d\u043a\u0430 \u0440\u0438\u0441\u043a\u043e\u0432", None))
+        self.Logo.setText("")
+        self.logout_btn.setText("")
     # retranslateUi
 

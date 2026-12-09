@@ -57,9 +57,9 @@ class ChurnScorer:
             )
             score = round(max(0.0, min(100.0, (1.0 - activity) * 100)), 1)
             risk = (
-                "High"
+                "Высокий"
                 if score >= cfg["high_risk"]
-                else ("Medium" if score >= cfg["medium_risk"] else "Low")
+                else ("Средний" if score >= cfg["medium_risk"] else "Низкий")
             )
 
             if filters:

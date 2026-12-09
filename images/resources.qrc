@@ -1,8 +1,16 @@
 <RCC>
   <qresource prefix="res">
-    <file>send_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg</file>
-    <file>send_and_archive_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg</file>
+    <file>logout.svg</file>
+    <file>ai.svg</file>
+    <file>score.svg</file>
+    <file>upload.svg</file>
     <file>send_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg</file>
+    <file>admin.svg</file>
+    <file>check.svg</file>
+    <file>clients.svg</file>
+    <file>otchet.svg</file>
+    <file>score.svg</file>
+    <file>upload.svg</file>
     <file>off.svg</file>
     <file>on.svg</file>
     <file>Logo.svg</file>

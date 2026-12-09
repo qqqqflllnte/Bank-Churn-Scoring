@@ -36,7 +36,7 @@ class Ui_LoginMenu(object):
         LoginMenu.setStyleSheet(u"background-color: white")
         self.Logo = QLabel(LoginMenu)
         self.Logo.setObjectName(u"Logo")
-        self.Logo.setGeometry(QRect(450, 140, 341, 331))
+        self.Logo.setGeometry(QRect(450, 160, 341, 331))
         self.Logo.setStyleSheet(u"background-color: rgba(255, 255, 255, 0);")
         self.Logo.setPixmap(QPixmap(u":/res/Logo.svg"))
         self.Logo.setScaledContents(True)
@@ -78,13 +78,13 @@ class Ui_LoginMenu(object):
 
         self.Names.addWidget(self.Desc)
 
-        self.widget = QWidget(LoginMenu)
-        self.widget.setObjectName(u"widget")
-        self.widget.setGeometry(QRect(30, 200, 401, 231))
-        self.verticalLayout = QVBoxLayout(self.widget)
+        self.layoutWidget1 = QWidget(LoginMenu)
+        self.layoutWidget1.setObjectName(u"layoutWidget1")
+        self.layoutWidget1.setGeometry(QRect(30, 210, 401, 231))
+        self.verticalLayout = QVBoxLayout(self.layoutWidget1)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.verticalLayout.setContentsMargins(0, 0, 0, 0)
-        self.LoginLabel = QLabel(self.widget)
+        self.LoginLabel = QLabel(self.layoutWidget1)
         self.LoginLabel.setObjectName(u"LoginLabel")
         self.LoginLabel.setMinimumSize(QSize(0, 20))
         self.LoginLabel.setMaximumSize(QSize(16777215, 20))
@@ -94,7 +94,7 @@ class Ui_LoginMenu(object):
 
         self.verticalLayout.addWidget(self.LoginLabel)
 
-        self.Login_input = QLineEdit(self.widget)
+        self.Login_input = QLineEdit(self.layoutWidget1)
         self.Login_input.setObjectName(u"Login_input")
         sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         sizePolicy1.setHorizontalStretch(0)
@@ -103,14 +103,29 @@ class Ui_LoginMenu(object):
         self.Login_input.setSizePolicy(sizePolicy1)
         self.Login_input.setMinimumSize(QSize(0, 35))
         self.Login_input.setMaximumSize(QSize(16777215, 35))
-        self.Login_input.setStyleSheet(u"background-color: rgb(169, 208, 255);\n"
-"border-radius: 5px;\n"
-"color: rgb(0,0,0);\n"
-"font: 10pt \"Roboto light\";")
+        self.Login_input.setStyleSheet(u"QLineEdit {\n"
+"    border: 1px solid rgb(210, 215, 217);\n"
+"    border-radius: 4px;\n"
+"    padding: 6px 10px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"    color: rgb(33, 37, 41);\n"
+"    font-size: 13px;\n"
+"	font: 10pt \"Roboto light\";\n"
+"}\n"
+"\n"
+"QLineEdit:focus {\n"
+"    border: 1px solid rgb(13, 110, 108);  /* \u0411\u0438\u0440\u044e\u0437\u043e\u0432\u044b\u0439 \u043f\u0440\u0438 \u0444\u043e\u043a\u0443\u0441\u0435 */\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QLineEdit:hover {\n"
+"    border: 1px solid rgb(180, 190, 193);\n"
+"}\n"
+"")
 
         self.verticalLayout.addWidget(self.Login_input)
 
-        self.PasswordLabel = QLabel(self.widget)
+        self.PasswordLabel = QLabel(self.layoutWidget1)
         self.PasswordLabel.setObjectName(u"PasswordLabel")
         self.PasswordLabel.setMinimumSize(QSize(0, 20))
         self.PasswordLabel.setMaximumSize(QSize(16777215, 20))
@@ -121,21 +136,36 @@ class Ui_LoginMenu(object):
 
         self.verticalLayout.addWidget(self.PasswordLabel)
 
-        self.Password_input = QLineEdit(self.widget)
+        self.Password_input = QLineEdit(self.layoutWidget1)
         self.Password_input.setObjectName(u"Password_input")
         sizePolicy1.setHeightForWidth(self.Password_input.sizePolicy().hasHeightForWidth())
         self.Password_input.setSizePolicy(sizePolicy1)
         self.Password_input.setMinimumSize(QSize(0, 35))
         self.Password_input.setMaximumSize(QSize(16777215, 35))
-        self.Password_input.setStyleSheet(u"background-color: rgb(169, 208, 255);\n"
-"border-radius: 5px;\n"
-"color: rgb(0,0,0);\n"
-"font: 10pt \"Roboto light\";")
+        self.Password_input.setStyleSheet(u"QLineEdit {\n"
+"    border: 1px solid rgb(210, 215, 217);\n"
+"    border-radius: 4px;\n"
+"    padding: 6px 10px;\n"
+"    background-color: rgb(255, 255, 255);\n"
+"    color: rgb(33, 37, 41);\n"
+"    font-size: 13px;\n"
+"	font: 10pt \"Roboto light\";\n"
+"}\n"
+"\n"
+"QLineEdit:focus {\n"
+"    border: 1px solid rgb(13, 110, 108);  /* \u0411\u0438\u0440\u044e\u0437\u043e\u0432\u044b\u0439 \u043f\u0440\u0438 \u0444\u043e\u043a\u0443\u0441\u0435 */\n"
+"    background-color: rgb(255, 255, 255);\n"
+"}\n"
+"\n"
+"QLineEdit:hover {\n"
+"    border: 1px solid rgb(180, 190, 193);\n"
+"}\n"
+"")
         self.Password_input.setEchoMode(QLineEdit.EchoMode.Password)
 
         self.verticalLayout.addWidget(self.Password_input)
 
-        self.LoginButton = QPushButton(self.widget)
+        self.LoginButton = QPushButton(self.layoutWidget1)
         self.LoginButton.setObjectName(u"LoginButton")
         sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Maximum)
         sizePolicy2.setHorizontalStretch(0)
@@ -145,20 +175,20 @@ class Ui_LoginMenu(object):
         self.LoginButton.setMinimumSize(QSize(0, 40))
         self.LoginButton.setMaximumSize(QSize(500, 50))
         self.LoginButton.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
 "margin-top: 11px;\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")

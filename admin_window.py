@@ -2,6 +2,7 @@ from Ui.admin_ui import Ui_admin_window
 from adduser_window import AddUserDialog
 from setting_manager import SettingManager
 from calculate_churn import ChurnScorer
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtCore import QDate
 from PySide6.QtWidgets import QMainWindow, QDialog, QMessageBox, QApplication, QFileDialog, QTableWidgetItem, QHeaderView, QAbstractItemView
@@ -22,11 +23,14 @@ class AdminWindow(QMainWindow):
         self.update_history_table()
         self.update_users_table()
         self.load_settings_to_ui()
+
+        self.ui.logout_btn.clicked.connect(self.logout)
         
         self.ui.stackedWidget.setCurrentIndex(0)
 
         self.ui.loadfilebtn.clicked.connect(self.select_and_load)
-
+        self.ui.resetdata_btn.clicked.connect(self.delete_data)
+        self.ui.resethistory_btn.clicked.connect(self.delete_history)
 
         self.ui.savesettingsbtn.clicked.connect(self.save_settings_from_ui)
         self.ui.setdefbtn.clicked.connect(self.reset_settings_to_default)
@@ -37,6 +41,7 @@ class AdminWindow(QMainWindow):
         self.ui.resetbtn_2.clicked.connect(self.reset_filters)
         self.ui.customerstable.setSelectionBehavior(QAbstractItemView.SelectRows)
         self.ui.customerstable.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.ui.customerstable.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
 #смена страниц у стака
         self.ui.dataimportwindow.clicked.connect(lambda: self.ui.stackedWidget.setCurrentIndex(0))
@@ -49,6 +54,7 @@ class AdminWindow(QMainWindow):
         self.ui.historytable.setSelectionBehavior(QAbstractItemView.SelectRows)
         self.ui.historytable.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.ui.historytable.verticalHeader().setVisible(False)
+        self.ui.historytable.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
 #юзеры
         self.ui.deleteuserbtn.clicked.connect(self.delete_user_from_table)
@@ -56,6 +62,8 @@ class AdminWindow(QMainWindow):
         self.ui.userstable.setSelectionBehavior(QAbstractItemView.SelectRows)
         self.ui.userstable.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.ui.userstable.verticalHeader().setVisible(False)
+        self.ui.userstable.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        
 
 #скоринг
     def run_scoring(self):
@@ -68,9 +76,9 @@ class AdminWindow(QMainWindow):
     def update_scoring_table(self, rows):
         table = self.ui.customerstable
         colors = {
-            "High": QColor(248, 215, 218),
-            "Medium": QColor(255, 243, 205),
-            "Low": QColor(212, 237, 218),
+            "Высокий": QColor(248, 215, 218),
+            "Средний": QColor(255, 243, 205),
+            "Низкий": QColor(212, 237, 218),
         }
         table.setRowCount(len(rows))
         table.setColumnCount(11)
@@ -104,11 +112,11 @@ class AdminWindow(QMainWindow):
     def apply_filters(self):
         allowed_risks = []
         if self.ui.highcheck.isChecked():
-            allowed_risks.append("High")
+            allowed_risks.append("Высокий")
         if self.ui.mediumcheck.isChecked():
-            allowed_risks.append("Medium")
+            allowed_risks.append("Средний")
         if self.ui.lowcheck.isChecked():
-            allowed_risks.append("Low")
+            allowed_risks.append("Низкий")
 
         min_spin = self.ui.totalfrom
         max_spin = self.ui.totalto
@@ -182,6 +190,55 @@ class AdminWindow(QMainWindow):
             table.setItem(row_idx, 2, QTableWidgetItem(str(user)))
 
         table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+
+    def delete_data(self):
+        deletdatareply = QMessageBox.question(
+                    self,
+                    "Подтверждение",
+                    "Очистить данные загруженные до этого?",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.No
+                )
+        if deletdatareply == QMessageBox.StandardButton.Yes:
+            warningreply = QMessageBox.question(
+                self,
+                "Подтверждение",
+                "Вы точно хотите очистить все данные?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No
+            )
+            if warningreply == QMessageBox.StandardButton.Yes:
+                QMessageBox.information(
+                    self,
+                    "Готово", "Все данные очищены!" 
+                )
+                self.db.clear_data()
+                self.update_scoring_table(rows)
+
+    def delete_history(self):
+        deletehistoryreply = QMessageBox.question(
+                    self,
+                    "Подтверждение",
+                    "Очистить историю загрузок?",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.No
+                )
+        if deletehistoryreply == QMessageBox.StandardButton.Yes:
+            warningreply = QMessageBox.question(
+                self,
+                "Подтверждение",
+                "Вы точно хотите очистить историю загрузок?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No
+            )
+            if warningreply == QMessageBox.StandardButton.Yes:
+                QMessageBox.information(
+                    self,
+                    "Готово", "История очищена!" 
+                )
+                self.db.delete_history()
+                self.update_history_table()
+
 
 #юзеры
     def update_users_table(self):
@@ -271,6 +328,23 @@ class AdminWindow(QMainWindow):
         QMessageBox.information(
             self, "Сброс", "Установлены настройки по умолчанию"
         )
+
+
+    def logout(self):
+        reply = QMessageBox.question(
+            self,
+            "Подтверждение",
+            "Вы действительно хотите выйти из аккаунта?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+        if reply == QMessageBox.StandardButton.Yes:
+            from login_window import LoginWindow
+            self.login_window = LoginWindow()
+            self.login_window.show()
+            
+            # Закрываем текущее окно
+            self.close()
 
 
 

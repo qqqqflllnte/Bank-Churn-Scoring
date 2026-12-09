@@ -26,14 +26,16 @@
    <string>Dialog</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: white;</string>
+   <string notr="true">
+background-color: rgb(255, 255, 255);
+color:black;</string>
   </property>
   <widget class="QPushButton" name="cancel">
    <property name="geometry">
     <rect>
      <x>10</x>
      <y>150</y>
-     <width>121</width>
+     <width>131</width>
      <height>31</height>
     </rect>
    </property>
@@ -48,20 +50,19 @@
    </property>
    <property name="styleSheet">
     <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -90,20 +91,19 @@ background-color: rgb(129, 168, 215);
    </property>
    <property name="styleSheet">
     <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>

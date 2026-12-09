@@ -38,8 +38,7 @@
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">border: 1px solid rgb(169, 208, 255);;
-border-radius:12px;
+    <string notr="true">border: 1px solid rgb(180, 190, 193);
 color:black;
 </string>
    </property>
@@ -58,30 +57,32 @@ color:black;
    </property>
    <property name="styleSheet">
     <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
-</string>
+QPushButton:checked{
+background-color: rgb(63, 160, 158);
+color: rgb(255, 255, 255);
+}</string>
    </property>
    <property name="text">
     <string/>
    </property>
    <property name="icon">
     <iconset resource="../images/resources.qrc">
-     <normaloff>:/res/send_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg</normaloff>:/res/send_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg</iconset>
+     <normaloff>:/res/send_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg</normaloff>:/res/send_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg</iconset>
    </property>
   </widget>
   <widget class="QListWidget" name="listWidget">
@@ -94,8 +95,7 @@ background-color: rgb(129, 168, 215);
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">border: 1px solid;
-border: 1px solid rgb(169, 208, 255);;
+    <string notr="true">border: 1px solid rgb(180, 190, 193);
 border-radius:12px;</string>
    </property>
   </widget>

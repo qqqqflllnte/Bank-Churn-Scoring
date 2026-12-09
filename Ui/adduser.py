@@ -26,10 +26,12 @@ class Ui_Dialog(object):
         Dialog.resize(300, 200)
         Dialog.setMinimumSize(QSize(300, 200))
         Dialog.setMaximumSize(QSize(300, 200))
-        Dialog.setStyleSheet(u"background-color: white;")
+        Dialog.setStyleSheet(u"\n"
+"background-color: rgb(255, 255, 255);\n"
+"color:black;")
         self.cancel = QPushButton(Dialog)
         self.cancel.setObjectName(u"cancel")
-        self.cancel.setGeometry(QRect(10, 150, 121, 31))
+        self.cancel.setGeometry(QRect(10, 150, 131, 31))
         sizePolicy = QSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
@@ -37,20 +39,19 @@ class Ui_Dialog(object):
         self.cancel.setSizePolicy(sizePolicy)
         self.cancel.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.cancel.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")
@@ -61,20 +62,19 @@ class Ui_Dialog(object):
         self.addbtn.setSizePolicy(sizePolicy)
         self.addbtn.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.addbtn.setStyleSheet(u"QPushButton{\n"
-"background-color: rgb(169, 208, 255);\n"
+"background-color: rgb(13, 110, 108);\n"
 "border-radius: 5px;\n"
 "padding: 5px;\n"
-"\n"
 "font: 10pt \"Roboto\";\n"
-"color: rgb(0,0,0);\n"
+"color: rgb(255, 255,255);\n"
 "}\n"
 "\n"
 "QPushButton:hover{\n"
-"background-color: rgb(149, 188, 235);\n"
+"background-color: rgb(23, 120, 118);\n"
 "}\n"
 "\n"
 "QPushButton:pressed{\n"
-"background-color: rgb(129, 168, 215);\n"
+"background-color: rgb(43, 140, 138);\n"
 "}\n"
 "\n"
 "")

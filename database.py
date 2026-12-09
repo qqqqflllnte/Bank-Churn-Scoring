@@ -61,6 +61,19 @@ class Data:
             logs.append((query.value(0), query.value(1), query.value(2)))
         return logs
 
+    def delete_history(self):
+        query = QtSql.QSqlQuery()
+        query.exec(
+            "DELETE FROM upload_history"
+        )
+
+    def clear_data(self):
+        query = QtSql.QSqlQuery()
+        query.exec(
+            "DELETE FROM transactions"
+        )
+    
+
 #таблица пользователей
     def add_user(self, username, password, role):
         now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")

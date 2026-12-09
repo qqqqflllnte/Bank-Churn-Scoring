@@ -26,20 +26,29 @@
    <string>MainWindow</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(229, 251, 255);</string>
+   <string notr="true">
+background-color: rgb(240, 245, 246);
+color:black;</string>
   </property>
   <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralWidget {
+    background-color: rgb(241, 243, 245);
+}</string>
+   </property>
    <widget class="QStackedWidget" name="stackedWidget">
     <property name="geometry">
      <rect>
-      <x>0</x>
-      <y>70</y>
-      <width>1601</width>
+      <x>220</x>
+      <y>80</y>
+      <width>1381</width>
       <height>821</height>
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">background-color: rgb(255, 255, 255);</string>
+     <string notr="true">
+background-color: rgb(255, 255, 255);
+</string>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::NoFrame</enum>
@@ -48,7 +57,7 @@
      <enum>QFrame::Shadow::Raised</enum>
     </property>
     <property name="currentIndex">
-     <number>2</number>
+     <number>3</number>
     </property>
     <widget class="QWidget" name="dataimportpage">
      <widget class="QWidget" name="layoutWidget">
@@ -116,7 +125,7 @@ color: black;</string>
        <rect>
         <x>20</x>
         <y>130</y>
-        <width>1561</width>
+        <width>1341</width>
         <height>681</height>
        </rect>
       </property>
@@ -136,8 +145,47 @@ color: black;</string>
        <item>
         <widget class="QTableWidget" name="historytable">
          <property name="styleSheet">
-          <string notr="true">border: 1px solid rgb(169, 208, 255);;
-border-radius:12px;</string>
+          <string notr="true">QTableWidget {
+    border: 1px solid rgb(220, 225, 227);
+    border-radius: 6px;
+    background-color: rgb(255, 255, 255);
+    gridline-color: rgb(230, 235, 237);
+    selection-background-color: rgb(230, 245, 245); 
+    selection-color: rgb(33, 37, 41); 
+    alternate-background-color: rgb(248, 250, 251); 
+}
+
+
+QTableWidget::item:focus {
+    border: none;
+    outline: none;
+}
+
+
+QTableWidget::item:selected {
+    background-color: rgb(230, 245, 245);
+    color: rgb(33, 37, 41);
+    border: none;
+}
+
+
+QTableWidget::item {
+    border: none;
+    padding: 8px;
+    color: rgb(33, 37, 41);
+    background-color: transparent;
+}
+
+
+QHeaderView::section {
+    background-color: rgb(240, 245, 246);
+    color: rgb(33, 37, 41);
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid rgb(13, 110, 108);
+    font-weight: bold;
+    font-size: 13px;
+}</string>
          </property>
         </widget>
        </item>
@@ -166,20 +214,19 @@ border-radius:12px;</string>
          </property>
          <property name="styleSheet">
           <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -202,20 +249,19 @@ background-color: rgb(129, 168, 215);
          </property>
          <property name="styleSheet">
           <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -227,6 +273,88 @@ background-color: rgb(129, 168, 215);
        </item>
       </layout>
      </widget>
+     <widget class="QPushButton" name="resetdata_btn">
+      <property name="geometry">
+       <rect>
+        <x>1230</x>
+        <y>10</y>
+        <width>131</width>
+        <height>39</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(13, 110, 108);
+border-radius: 5px;
+padding: 5px;
+font: 10pt &quot;Roboto&quot;;
+color: rgb(255, 255,255);
+}
+
+QPushButton:hover{
+background-color: rgb(23, 120, 118);
+}
+
+QPushButton:pressed{
+background-color: rgb(43, 140, 138);
+}
+
+</string>
+      </property>
+      <property name="text">
+       <string>Очистить данные</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="resethistory_btn">
+      <property name="geometry">
+       <rect>
+        <x>1090</x>
+        <y>10</y>
+        <width>131</width>
+        <height>39</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+background-color: rgb(13, 110, 108);
+border-radius: 5px;
+padding: 5px;
+font: 10pt &quot;Roboto&quot;;
+color: rgb(255, 255,255);
+}
+
+QPushButton:hover{
+background-color: rgb(23, 120, 118);
+}
+
+QPushButton:pressed{
+background-color: rgb(43, 140, 138);
+}
+
+</string>
+      </property>
+      <property name="text">
+       <string>Очистить историю</string>
+      </property>
+     </widget>
     </widget>
     <widget class="QWidget" name="scoringpage">
      <widget class="QGroupBox" name="weights">
@@ -234,24 +362,27 @@ background-color: rgb(129, 168, 215);
        <rect>
         <x>20</x>
         <y>10</y>
-        <width>1561</width>
+        <width>1351</width>
         <height>161</height>
        </rect>
       </property>
       <property name="styleSheet">
        <string notr="true">QGroupBox {
-    border: 2px solid #3498db;
+    border: 1px solid rgb(220, 225, 227);
     border-radius: 6px;
-    margin-top: 10px;
-	color:black;
+    margin-top: 12px;
+    padding-top: 20px;
+    font-weight: bold;
+    color: rgb(33, 37, 41);
 	font: 11pt &quot;Roboto medium&quot;;
 }
 
 QGroupBox::title {
     subcontrol-origin: margin;
     subcontrol-position: top left;
-    left: 10px;
-    padding: 0 5px;
+    padding: 0 8px;
+    color: rgb(13, 110, 108); 
+    font-size: 13px;
 }</string>
       </property>
       <property name="title">
@@ -262,7 +393,7 @@ QGroupBox::title {
         <rect>
          <x>10</x>
          <y>20</y>
-         <width>1541</width>
+         <width>1331</width>
          <height>131</height>
         </rect>
        </property>
@@ -284,14 +415,22 @@ color: black;</string>
           <item>
            <widget class="QDoubleSpinBox" name="frequencyweight">
             <property name="styleSheet">
-             <string notr="true">
-background-color: rgba(68, 68, 68, 0);
+             <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
 color: black;
 </string>
             </property>
+            <property name="wrapping">
+             <bool>false</bool>
+            </property>
+            <property name="frame">
+             <bool>true</bool>
+            </property>
+            <property name="readOnly">
+             <bool>false</bool>
+            </property>
             <property name="buttonSymbols">
-             <enum>QAbstractSpinBox::ButtonSymbols::UpDownArrows</enum>
+             <enum>QAbstractSpinBox::ButtonSymbols::PlusMinus</enum>
             </property>
             <property name="maximum">
              <double>1.000000000000000</double>
@@ -382,25 +521,28 @@ color: black;
       <property name="geometry">
        <rect>
         <x>20</x>
-        <y>190</y>
-        <width>1561</width>
+        <y>180</y>
+        <width>1351</width>
         <height>161</height>
        </rect>
       </property>
       <property name="styleSheet">
        <string notr="true">QGroupBox {
-    border: 2px solid #3498db;
+    border: 1px solid rgb(220, 225, 227);
     border-radius: 6px;
-    margin-top: 10px;
-	color:black;
+    margin-top: 12px;
+    padding-top: 20px;
+    font-weight: bold;
+    color: rgb(33, 37, 41);
 	font: 11pt &quot;Roboto medium&quot;;
 }
 
 QGroupBox::title {
     subcontrol-origin: margin;
     subcontrol-position: top left;
-    left: 10px;
-    padding: 0 5px;
+    padding: 0 8px;
+    color: rgb(13, 110, 108); 
+    font-size: 13px;
 }</string>
       </property>
       <property name="title">
@@ -411,7 +553,7 @@ QGroupBox::title {
         <rect>
          <x>10</x>
          <y>20</y>
-         <width>1541</width>
+         <width>1331</width>
          <height>131</height>
         </rect>
        </property>
@@ -540,7 +682,7 @@ color: black;
       <property name="geometry">
        <rect>
         <x>20</x>
-        <y>360</y>
+        <y>350</y>
         <width>141</width>
         <height>41</height>
        </rect>
@@ -556,20 +698,19 @@ color: black;
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -582,7 +723,7 @@ background-color: rgb(129, 168, 215);
       <property name="geometry">
        <rect>
         <x>170</x>
-        <y>360</y>
+        <y>350</y>
         <width>181</width>
         <height>41</height>
        </rect>
@@ -598,20 +739,19 @@ background-color: rgb(129, 168, 215);
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -627,25 +767,29 @@ background-color: rgb(129, 168, 215);
        <rect>
         <x>20</x>
         <y>10</y>
-        <width>1561</width>
+        <width>1341</width>
         <height>91</height>
        </rect>
       </property>
       <property name="styleSheet">
        <string notr="true">QGroupBox {
-    border: 2px solid #3498db;
+    border: 1px solid rgb(220, 225, 227);
     border-radius: 6px;
-    margin-top: 10px;
-	color:black;
+    margin-top: 12px;
+    padding-top: 20px;
+    font-weight: bold;
+    color: rgb(33, 37, 41);
 	font: 11pt &quot;Roboto medium&quot;;
 }
 
 QGroupBox::title {
     subcontrol-origin: margin;
     subcontrol-position: top left;
-    left: 10px;
-    padding: 0 5px;
-}</string>
+    padding: 0 8px;
+    color: rgb(13, 110, 108); 
+    font-size: 13px;
+}
+</string>
       </property>
       <property name="title">
        <string>Фильтры</string>
@@ -655,8 +799,8 @@ QGroupBox::title {
         <rect>
          <x>10</x>
          <y>20</y>
-         <width>1541</width>
-         <height>30</height>
+         <width>1321</width>
+         <height>31</height>
         </rect>
        </property>
        <layout class="QHBoxLayout" name="horizontalLayout_8">
@@ -677,25 +821,30 @@ padding-right: 20px</string>
          <widget class="QCheckBox" name="highcheck">
           <property name="styleSheet">
            <string notr="true">QCheckBox {
-    color: black;
-    spacing: 8px;   
-	font: 10pt &quot;Roboto light&quot;;
-	padding-right:15px;
+    color: rgb(33, 37, 41);
+	font: 11pt &quot;Roboto light&quot;;
+    spacing: 8px;
+	padding-right: 20px;
+
 }
+
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(169, 208, 255);
-    border-radius: 4px;
-    background-color: transparent;
+    border: 1.5px solid rgb(200, 207, 210);
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QCheckBox::indicator:hover {
+    background-color: rgb(230, 237, 239);
+    border-color: rgb(13, 110, 108);
 }
 
 QCheckBox::indicator:checked {
-    background-color: rgb(169, 208, 255);
-    border-color: rgb(169, 208, 255);
-    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));
-}
-</string>
+    border-color: rgb(13, 110, 108);
+    image: url(:/res/check.svg); 
+}</string>
           </property>
           <property name="text">
            <string>Высокий</string>
@@ -712,25 +861,30 @@ QCheckBox::indicator:checked {
          <widget class="QCheckBox" name="mediumcheck">
           <property name="styleSheet">
            <string notr="true">QCheckBox {
-    color: black;
-    spacing: 8px;   
-	font: 10pt &quot;Roboto light&quot;;
-	padding-right:15px;
+    color: rgb(33, 37, 41);
+	font: 11pt &quot;Roboto light&quot;;
+    spacing: 8px;
+	padding-right: 20px;
+
 }
+
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(169, 208, 255);
-    border-radius: 4px;
-    background-color: transparent;
+    border: 1.5px solid rgb(200, 207, 210);
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QCheckBox::indicator:hover {
+    background-color: rgb(230, 237, 239);
+    border-color: rgb(13, 110, 108);
 }
 
 QCheckBox::indicator:checked {
-    background-color: rgb(169, 208, 255);
-    border-color: rgb(169, 208, 255);
-    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));
-}
-</string>
+    border-color: rgb(13, 110, 108);
+    image: url(:/res/check.svg); 
+}</string>
           </property>
           <property name="text">
            <string>Средний</string>
@@ -744,25 +898,30 @@ QCheckBox::indicator:checked {
          <widget class="QCheckBox" name="lowcheck">
           <property name="styleSheet">
            <string notr="true">QCheckBox {
-    color: black;
-    spacing: 8px;   
-	font: 10pt &quot;Roboto light&quot;;
-	padding-right: 33px;
+    color: rgb(33, 37, 41);
+	font: 11pt &quot;Roboto light&quot;;
+    spacing: 8px;
+	padding-right: 20px;
+
 }
+
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(169, 208, 255);
-    border-radius: 4px;
-    background-color: transparent;
+    border: 1.5px solid rgb(200, 207, 210);
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QCheckBox::indicator:hover {
+    background-color: rgb(230, 237, 239);
+    border-color: rgb(13, 110, 108);
 }
 
 QCheckBox::indicator:checked {
-    background-color: rgb(169, 208, 255);
-    border-color: rgb(169, 208, 255);
-    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));
-}
-</string>
+    border-color: rgb(13, 110, 108);
+    image: url(:/res/check.svg); 
+}</string>
           </property>
           <property name="text">
            <string>Низкий</string>
@@ -793,9 +952,10 @@ color: black;</string>
            </sizepolicy>
           </property>
           <property name="styleSheet">
-           <string notr="true">background-color: rgba(68, 68, 68, 0);
+           <string notr="true">
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+</string>
           </property>
           <property name="text">
            <string/>
@@ -812,7 +972,7 @@ color: black;</string>
         <rect>
          <x>10</x>
          <y>50</y>
-         <width>1541</width>
+         <width>1321</width>
          <height>31</height>
         </rect>
        </property>
@@ -840,7 +1000,8 @@ color: black;</string>
           <property name="styleSheet">
            <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+border:none;</string>
           </property>
           <property name="text">
            <string>Сумма</string>
@@ -858,7 +1019,8 @@ color: black;</string>
           <property name="styleSheet">
            <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+border:none;</string>
           </property>
           <property name="text">
            <string>от</string>
@@ -888,7 +1050,8 @@ color: black;</string>
           <property name="styleSheet">
            <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+</string>
           </property>
           <property name="specialValueText">
            <string>любая</string>
@@ -906,7 +1069,8 @@ color: black;</string>
           <property name="styleSheet">
            <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+border:none;</string>
           </property>
           <property name="text">
            <string>до</string>
@@ -942,7 +1106,8 @@ color: black;</string>
           <property name="styleSheet">
            <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+</string>
           </property>
           <property name="specialValueText">
            <string>любая</string>
@@ -959,25 +1124,30 @@ color: black;</string>
           </property>
           <property name="styleSheet">
            <string notr="true">QCheckBox {
-    color: black;
-    spacing: 8px;   
+    color: rgb(33, 37, 41);
 	font: 11pt &quot;Roboto light&quot;;
-	padding-right:15px;
+    spacing: 8px;
+	padding-right: 10px;
+	padding-left: 50px;
 }
+
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(169, 208, 255);
-    border-radius: 4px;
-    background-color: transparent;
+    border: 1.5px solid rgb(200, 207, 210);
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QCheckBox::indicator:hover {
+    background-color: rgb(230, 237, 239);
+    border-color: rgb(13, 110, 108);
 }
 
 QCheckBox::indicator:checked {
-    background-color: rgb(169, 208, 255);
-    border-color: rgb(169, 208, 255);
-    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));
-}
-</string>
+    border-color: rgb(13, 110, 108);
+    image: url(:/res/check.svg); 
+}</string>
           </property>
           <property name="text">
            <string>Последняя активность</string>
@@ -1007,7 +1177,8 @@ QCheckBox::indicator:checked {
           <property name="styleSheet">
            <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+border:none;</string>
           </property>
           <property name="text">
            <string>c</string>
@@ -1023,9 +1194,13 @@ color: black;</string>
            </sizepolicy>
           </property>
           <property name="styleSheet">
-           <string notr="true">background-color: rgba(68, 68, 68, 0);
+           <string notr="true">
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+</string>
+          </property>
+          <property name="buttonSymbols">
+           <enum>QAbstractSpinBox::ButtonSymbols::UpDownArrows</enum>
           </property>
           <property name="displayFormat">
            <string>yyyy-MM-dd</string>
@@ -1043,7 +1218,8 @@ color: black;</string>
           <property name="styleSheet">
            <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+border:none;</string>
           </property>
           <property name="text">
            <string>по</string>
@@ -1059,9 +1235,13 @@ color: black;</string>
            </sizepolicy>
           </property>
           <property name="styleSheet">
-           <string notr="true">background-color: rgba(68, 68, 68, 0);
+           <string notr="true">
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+</string>
+          </property>
+          <property name="buttonSymbols">
+           <enum>QAbstractSpinBox::ButtonSymbols::UpDownArrows</enum>
           </property>
           <property name="displayFormat">
            <string>yyyy-MM-dd</string>
@@ -1087,20 +1267,19 @@ color: black;</string>
           </property>
           <property name="styleSheet">
            <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -1129,20 +1308,19 @@ background-color: rgb(129, 168, 215);
           </property>
           <property name="styleSheet">
            <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -1160,20 +1338,43 @@ background-color: rgb(129, 168, 215);
        <rect>
         <x>20</x>
         <y>110</y>
-        <width>1561</width>
-        <height>671</height>
+        <width>1341</width>
+        <height>661</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">border: 1px solid rgb(169, 208, 255);;
-border-radius:12px;</string>
+       <string notr="true">QTableWidget {
+    border: 1px solid rgb(220, 225, 227);
+    border-radius: 6px;
+    gridline-color: rgb(230, 235, 237);
+    color: rgb(33, 37, 41);
+}
+
+QTableWidget::item:selected {
+    background-color: rgb(220, 225, 227); 
+    color: rgb(33, 37, 41);
+    border: none;
+}
+
+QTableWidget::item {
+    padding: 8px;
+}
+
+QHeaderView::section {
+    background-color: rgb(240, 245, 246);
+    color: rgb(33, 37, 41);
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid rgb(13, 110, 108);
+    font-weight: bold;
+}</string>
       </property>
      </widget>
      <widget class="QPushButton" name="transactionbtn">
       <property name="geometry">
        <rect>
-        <x>1370</x>
-        <y>790</y>
+        <x>1150</x>
+        <y>780</y>
         <width>101</width>
         <height>31</height>
        </rect>
@@ -1189,20 +1390,19 @@ border-radius:12px;</string>
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -1214,8 +1414,8 @@ background-color: rgb(129, 168, 215);
      <widget class="QPushButton" name="exportbtn">
       <property name="geometry">
        <rect>
-        <x>1480</x>
-        <y>790</y>
+        <x>1260</x>
+        <y>780</y>
         <width>101</width>
         <height>31</height>
        </rect>
@@ -1231,20 +1431,19 @@ background-color: rgb(129, 168, 215);
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -1278,20 +1477,43 @@ color: black;</string>
        <rect>
         <x>20</x>
         <y>130</y>
-        <width>1561</width>
-        <height>651</height>
+        <width>1341</width>
+        <height>641</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">border: 1px solid rgb(169, 208, 255);;
-border-radius:12px;</string>
+       <string notr="true">QTableWidget {
+    border: 1px solid rgb(220, 225, 227);
+    border-radius: 6px;
+    gridline-color: rgb(230, 235, 237);
+    color: rgb(33, 37, 41);
+}
+
+QTableWidget::item:selected {
+    background-color: rgb(220, 225, 227); 
+    color: rgb(33, 37, 41);
+    border: none;
+}
+
+QTableWidget::item {
+    padding: 8px;
+}
+
+QHeaderView::section {
+    background-color: rgb(240, 245, 246);
+    color: rgb(33, 37, 41);
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid rgb(13, 110, 108);
+    font-weight: bold;
+}</string>
       </property>
      </widget>
      <widget class="QPushButton" name="exportbtn_2">
       <property name="geometry">
        <rect>
-        <x>1480</x>
-        <y>790</y>
+        <x>1260</x>
+        <y>780</y>
         <width>101</width>
         <height>31</height>
        </rect>
@@ -1307,20 +1529,19 @@ border-radius:12px;</string>
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -1334,25 +1555,29 @@ background-color: rgb(129, 168, 215);
        <rect>
         <x>20</x>
         <y>10</y>
-        <width>1561</width>
+        <width>1341</width>
         <height>91</height>
        </rect>
       </property>
       <property name="styleSheet">
        <string notr="true">QGroupBox {
-    border: 2px solid #3498db;
+    border: 1px solid rgb(220, 225, 227);
     border-radius: 6px;
-    margin-top: 10px;
-	color:black;
+    margin-top: 12px;
+    padding-top: 20px;
+    font-weight: bold;
+    color: rgb(33, 37, 41);
 	font: 11pt &quot;Roboto medium&quot;;
 }
 
 QGroupBox::title {
     subcontrol-origin: margin;
     subcontrol-position: top left;
-    left: 10px;
-    padding: 0 5px;
-}</string>
+    padding: 0 8px;
+    color: rgb(13, 110, 108); 
+    font-size: 13px;
+}
+</string>
       </property>
       <property name="title">
        <string>Фильтры</string>
@@ -1362,8 +1587,8 @@ QGroupBox::title {
         <rect>
          <x>10</x>
          <y>20</y>
-         <width>1541</width>
-         <height>30</height>
+         <width>1321</width>
+         <height>31</height>
         </rect>
        </property>
        <layout class="QHBoxLayout" name="horizontalLayout_9">
@@ -1384,25 +1609,30 @@ padding-right: 20px</string>
          <widget class="QCheckBox" name="highcheck_2">
           <property name="styleSheet">
            <string notr="true">QCheckBox {
-    color: black;
-    spacing: 8px;   
-	font: 10pt &quot;Roboto light&quot;;
-	padding-right:15px;
+    color: rgb(33, 37, 41);
+	font: 11pt &quot;Roboto light&quot;;
+    spacing: 8px;
+	padding-right: 20px;
+
 }
+
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(169, 208, 255);
-    border-radius: 4px;
-    background-color: transparent;
+    border: 1.5px solid rgb(200, 207, 210);
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QCheckBox::indicator:hover {
+    background-color: rgb(230, 237, 239);
+    border-color: rgb(13, 110, 108);
 }
 
 QCheckBox::indicator:checked {
-    background-color: rgb(169, 208, 255);
-    border-color: rgb(169, 208, 255);
-    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));
-}
-</string>
+    border-color: rgb(13, 110, 108);
+    image: url(:/res/check.svg); 
+}</string>
           </property>
           <property name="text">
            <string>Высокий</string>
@@ -1419,25 +1649,30 @@ QCheckBox::indicator:checked {
          <widget class="QCheckBox" name="mediumcheck_2">
           <property name="styleSheet">
            <string notr="true">QCheckBox {
-    color: black;
-    spacing: 8px;   
-	font: 10pt &quot;Roboto light&quot;;
-	padding-right:15px;
+    color: rgb(33, 37, 41);
+	font: 11pt &quot;Roboto light&quot;;
+    spacing: 8px;
+	padding-right: 20px;
+
 }
+
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(169, 208, 255);
-    border-radius: 4px;
-    background-color: transparent;
+    border: 1.5px solid rgb(200, 207, 210);
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QCheckBox::indicator:hover {
+    background-color: rgb(230, 237, 239);
+    border-color: rgb(13, 110, 108);
 }
 
 QCheckBox::indicator:checked {
-    background-color: rgb(169, 208, 255);
-    border-color: rgb(169, 208, 255);
-    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));
-}
-</string>
+    border-color: rgb(13, 110, 108);
+    image: url(:/res/check.svg); 
+}</string>
           </property>
           <property name="text">
            <string>Средний</string>
@@ -1451,25 +1686,30 @@ QCheckBox::indicator:checked {
          <widget class="QCheckBox" name="lowcheck_2">
           <property name="styleSheet">
            <string notr="true">QCheckBox {
-    color: black;
-    spacing: 8px;   
-	font: 10pt &quot;Roboto light&quot;;
-	padding-right: 33px;
+    color: rgb(33, 37, 41);
+	font: 11pt &quot;Roboto light&quot;;
+    spacing: 8px;
+	padding-right: 20px;
+
 }
+
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(169, 208, 255);
-    border-radius: 4px;
-    background-color: transparent;
+    border: 1.5px solid rgb(200, 207, 210);
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QCheckBox::indicator:hover {
+    background-color: rgb(230, 237, 239);
+    border-color: rgb(13, 110, 108);
 }
 
 QCheckBox::indicator:checked {
-    background-color: rgb(169, 208, 255);
-    border-color: rgb(169, 208, 255);
-    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));
-}
-</string>
+    border-color: rgb(13, 110, 108);
+    image: url(:/res/check.svg); 
+}</string>
           </property>
           <property name="text">
            <string>Низкий</string>
@@ -1519,7 +1759,7 @@ color: black;</string>
         <rect>
          <x>10</x>
          <y>50</y>
-         <width>1541</width>
+         <width>1321</width>
          <height>31</height>
         </rect>
        </property>
@@ -1649,7 +1889,8 @@ color: black;</string>
           <property name="styleSheet">
            <string notr="true">background-color: rgba(68, 68, 68, 0);
 font: 11pt &quot;Roboto light&quot;;
-color: black;</string>
+color: black;
+padding-right: 50px;</string>
           </property>
           <property name="specialValueText">
            <string>любая</string>
@@ -1666,25 +1907,30 @@ color: black;</string>
           </property>
           <property name="styleSheet">
            <string notr="true">QCheckBox {
-    color: black;
-    spacing: 8px;   
+    color: rgb(33, 37, 41);
 	font: 11pt &quot;Roboto light&quot;;
-	padding-right:15px;
+    spacing: 8px;
+	padding-right: 10px;
+	padding-left: 50px;
 }
+
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(169, 208, 255);
-    border-radius: 4px;
-    background-color: transparent;
+    border: 1.5px solid rgb(200, 207, 210);
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QCheckBox::indicator:hover {
+    background-color: rgb(230, 237, 239);
+    border-color: rgb(13, 110, 108);
 }
 
 QCheckBox::indicator:checked {
-    background-color: rgb(169, 208, 255);
-    border-color: rgb(169, 208, 255);
-    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4, fx:0.5, fy:0.5, stop:0 rgb(255, 255, 255), stop:0.6 rgb(255, 255, 255), stop:0.7 rgb(169, 208, 255), stop:1 rgb(169, 208, 255));
-}
-</string>
+    border-color: rgb(13, 110, 108);
+    image: url(:/res/check.svg); 
+}</string>
           </property>
           <property name="text">
            <string>Последняя активность</string>
@@ -1794,20 +2040,19 @@ color: black;</string>
           </property>
           <property name="styleSheet">
            <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -1836,20 +2081,19 @@ background-color: rgb(129, 168, 215);
           </property>
           <property name="styleSheet">
            <string notr="true">QPushButton{
-background-color: rgb(169, 208, 255);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
 padding: 5px;
-
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(149, 188, 235);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
 </string>
@@ -1868,8 +2112,8 @@ background-color: rgb(129, 168, 215);
     <property name="geometry">
      <rect>
       <x>20</x>
-      <y>30</y>
-      <width>131</width>
+      <y>100</y>
+      <width>191</width>
       <height>51</height>
      </rect>
     </property>
@@ -1878,30 +2122,32 @@ background-color: rgb(129, 168, 215);
     </property>
     <property name="styleSheet">
      <string notr="true">QPushButton{
-background-color: rgb(149, 188, 235);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
-padding-bottom: 10px;
+padding: 5px;
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(129, 168, 215);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
-
-
 QPushButton:checked{
-background-color: rgb(169, 208, 255);
-color: rgb(0, 0, 0);
+background-color: rgb(63, 160, 158);
+color: rgb(255, 255, 255);
 }</string>
     </property>
     <property name="text">
      <string>Загрузить данные</string>
+    </property>
+    <property name="icon">
+     <iconset resource="../images/resources.qrc">
+      <normaloff>:/res/upload.svg</normaloff>:/res/upload.svg</iconset>
     </property>
     <property name="checkable">
      <bool>true</bool>
@@ -1916,9 +2162,9 @@ color: rgb(0, 0, 0);
    <widget class="QPushButton" name="scoringwindow">
     <property name="geometry">
      <rect>
-      <x>160</x>
-      <y>30</y>
-      <width>101</width>
+      <x>20</x>
+      <y>170</y>
+      <width>191</width>
       <height>51</height>
      </rect>
     </property>
@@ -1927,30 +2173,32 @@ color: rgb(0, 0, 0);
     </property>
     <property name="styleSheet">
      <string notr="true">QPushButton{
-background-color: rgb(149, 188, 235);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
-padding-bottom: 10px;
+padding: 5px;
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(129, 168, 215);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
-
-
 QPushButton:checked{
-background-color: rgb(169, 208, 255);
-color: rgb(0, 0, 0);
+background-color: rgb(63, 160, 158);
+color: rgb(255, 255, 255);
 }</string>
     </property>
     <property name="text">
      <string>Скоринг</string>
+    </property>
+    <property name="icon">
+     <iconset resource="../images/resources.qrc">
+      <normaloff>:/res/score.svg</normaloff>:/res/score.svg</iconset>
     </property>
     <property name="checkable">
      <bool>true</bool>
@@ -1962,9 +2210,9 @@ color: rgb(0, 0, 0);
    <widget class="QPushButton" name="customerswindow">
     <property name="geometry">
      <rect>
-      <x>270</x>
-      <y>30</y>
-      <width>101</width>
+      <x>20</x>
+      <y>240</y>
+      <width>191</width>
       <height>51</height>
      </rect>
     </property>
@@ -1973,30 +2221,32 @@ color: rgb(0, 0, 0);
     </property>
     <property name="styleSheet">
      <string notr="true">QPushButton{
-background-color: rgb(149, 188, 235);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
-padding-bottom: 10px;
+padding: 5px;
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(129, 168, 215);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
-
-
 QPushButton:checked{
-background-color: rgb(169, 208, 255);
-color: rgb(0, 0, 0);
+background-color: rgb(63, 160, 158);
+color: rgb(255, 255, 255);
 }</string>
     </property>
     <property name="text">
      <string>Клиенты</string>
+    </property>
+    <property name="icon">
+     <iconset resource="../images/resources.qrc">
+      <normaloff>:/res/clients.svg</normaloff>:/res/clients.svg</iconset>
     </property>
     <property name="checkable">
      <bool>true</bool>
@@ -2008,9 +2258,9 @@ color: rgb(0, 0, 0);
    <widget class="QPushButton" name="riskreportswindow">
     <property name="geometry">
      <rect>
-      <x>380</x>
-      <y>30</y>
-      <width>101</width>
+      <x>20</x>
+      <y>310</y>
+      <width>191</width>
       <height>51</height>
      </rect>
     </property>
@@ -2019,30 +2269,32 @@ color: rgb(0, 0, 0);
     </property>
     <property name="styleSheet">
      <string notr="true">QPushButton{
-background-color: rgb(149, 188, 235);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
-padding-bottom: 10px;
+padding: 5px;
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(129, 168, 215);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
-
-
 QPushButton:checked{
-background-color: rgb(169, 208, 255);
-color: rgb(0, 0, 0);
+background-color: rgb(63, 160, 158);
+color: rgb(255, 255, 255);
 }</string>
     </property>
     <property name="text">
      <string>Отчёт</string>
+    </property>
+    <property name="icon">
+     <iconset resource="../images/resources.qrc">
+      <normaloff>:/res/otchet.svg</normaloff>:/res/otchet.svg</iconset>
     </property>
     <property name="checkable">
      <bool>true</bool>
@@ -2054,9 +2306,9 @@ color: rgb(0, 0, 0);
    <widget class="QPushButton" name="aiwindow">
     <property name="geometry">
      <rect>
-      <x>1460</x>
-      <y>30</y>
-      <width>131</width>
+      <x>20</x>
+      <y>830</y>
+      <width>191</width>
       <height>51</height>
      </rect>
     </property>
@@ -2065,34 +2317,148 @@ color: rgb(0, 0, 0);
     </property>
     <property name="styleSheet">
      <string notr="true">QPushButton{
-background-color: rgb(149, 188, 235);
+background-color: rgb(13, 110, 108);
 border-radius: 5px;
-padding-bottom: 10px;
+padding: 5px;
 font: 10pt &quot;Roboto&quot;;
-color: rgb(0,0,0);
+color: rgb(255, 255,255);
 }
 
 QPushButton:hover{
-background-color: rgb(129, 168, 215);
+background-color: rgb(23, 120, 118);
 }
 
 QPushButton:pressed{
-background-color: rgb(129, 168, 215);
+background-color: rgb(43, 140, 138);
 }
 
-
-
 QPushButton:checked{
-background-color: rgb(169, 208, 255);
-color: rgb(0, 0, 0);
+background-color: rgb(63, 160, 158);
+color: rgb(255, 255, 255);
 }</string>
     </property>
     <property name="text">
      <string>ИИ-ассистент</string>
     </property>
+    <property name="icon">
+     <iconset resource="../images/resources.qrc">
+      <normaloff>:/res/ai.svg</normaloff>:/res/ai.svg</iconset>
+    </property>
     <property name="checkable">
      <bool>false</bool>
     </property>
+   </widget>
+   <widget class="QFrame" name="frame">
+    <property name="geometry">
+     <rect>
+      <x>-10</x>
+      <y>0</y>
+      <width>1721</width>
+      <height>81</height>
+     </rect>
+    </property>
+    <property name="autoFillBackground">
+     <bool>false</bool>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#frame {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(220, 225, 227);
+    border-radius: 6px;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <widget class="QLabel" name="name">
+     <property name="geometry">
+      <rect>
+       <x>70</x>
+       <y>20</y>
+       <width>511</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: rgba(68, 68, 68, 0);
+font: 20pt &quot;Roboto medium&quot;;
+color: black;
+</string>
+     </property>
+     <property name="text">
+      <string>Скоринг и оценка рисков</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="Logo">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>20</y>
+       <width>41</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: rgba(255, 255, 255, 0);</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="pixmap">
+      <pixmap resource="../images/resources.qrc">:/res/Logo.svg</pixmap>
+     </property>
+     <property name="scaledContents">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="logout_btn">
+     <property name="geometry">
+      <rect>
+       <x>1560</x>
+       <y>20</y>
+       <width>41</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="layoutDirection">
+      <enum>Qt::LayoutDirection::LeftToRight</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton{
+background-color: rgb(13, 110, 108);
+border-radius: 5px;
+padding: 5px;
+font: 10pt &quot;Roboto&quot;;
+color: rgb(255, 255,255);
+}
+
+QPushButton:hover{
+background-color: rgb(23, 120, 118);
+}
+
+QPushButton:pressed{
+background-color: rgb(43, 140, 138);
+}
+
+QPushButton:checked{
+background-color: rgb(63, 160, 158);
+color: rgb(255, 255, 255);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset resource="../images/resources.qrc">
+       <normaloff>:/res/logout.svg</normaloff>:/res/logout.svg</iconset>
+     </property>
+     <property name="checkable">
+      <bool>false</bool>
+     </property>
+    </widget>
    </widget>
    <zorder>scoringwindow</zorder>
    <zorder>riskreportswindow</zorder>
@@ -2100,9 +2466,12 @@ color: rgb(0, 0, 0);
    <zorder>dataimportwindow</zorder>
    <zorder>aiwindow</zorder>
    <zorder>stackedWidget</zorder>
+   <zorder>frame</zorder>
   </widget>
  </widget>
- <resources/>
+ <resources>
+  <include location="../images/resources.qrc"/>
+ </resources>
  <connections/>
  <buttongroups>
   <buttongroup name="buttonGroup"/>
