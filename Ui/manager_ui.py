@@ -1038,7 +1038,7 @@ class Ui_admin_window(object):
 
         self.retranslateUi(admin_window)
 
-        self.stackedWidget.setCurrentIndex(1)
+        self.stackedWidget.setCurrentIndex(0)
 
 
         QMetaObject.connectSlotsByName(admin_window)
