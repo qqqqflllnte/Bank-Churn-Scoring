@@ -7,8 +7,31 @@ class ChurnScorer:
     def __init__(self, db_path="db/churn.db"):
         self.db_path = db_path
         self.settings_mgr = SettingManager()
+        self._init_clients_table()
 
-    def calculate_churn_table(self, filters=None):
+
+    def _init_clients_table(self):
+        conn = sqlite3.connect(self.db_path)
+        conn.execute("""CREATE TABLE IF NOT EXISTS clients (
+            customer_id TEXT PRIMARY KEY, name TEXT, risk TEXT,
+            churn_score REAL, frequency REAL, periodicity REAL,
+            regularity REAL, transaction_count INTEGER,
+            total_amount REAL, avg_amount REAL, last_activity TEXT
+        )""")
+        conn.commit()
+        conn.close()
+
+    def _save_to_db(self, rows):
+        conn = sqlite3.connect(self.db_path)
+        conn.execute("DELETE FROM clients") 
+        conn.executemany(
+            "INSERT INTO clients VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", 
+            rows
+        )
+        conn.commit()
+        conn.close()
+
+    def calculate_churn_table(self, filters=None, save_to_db=True):
         cfg = self.settings_mgr.load_settings()
 
         conn = sqlite3.connect(self.db_path)
@@ -100,4 +123,6 @@ class ChurnScorer:
                 last_d,
             ])
         result.sort(key=lambda r: float(r[3]), reverse=True)
+        if save_to_db:
+            self._save_to_db(result)
         return result

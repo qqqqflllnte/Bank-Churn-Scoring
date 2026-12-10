@@ -1,4 +1,6 @@
 from Ui.admin_ui import Ui_admin_window
+from ai_assistant import AIAssistant
+from ai_chat import UiChat
 from adduser_window import AddUserDialog
 from setting_manager import SettingManager
 from calculate_churn import ChurnScorer
@@ -19,14 +21,20 @@ class AdminWindow(QMainWindow):
         self.settings = SettingManager()
         self.db = Data()
         self.scorer = ChurnScorer()
+        self.ai_assistant = AIAssistant()
         self.current_user = username
         self.update_history_table()
         self.update_users_table()
         self.load_settings_to_ui()
 
+        #ссылка, иначе окно закроется сразу же после откроытия
+        self.chat_window = None
+
         self.ui.logout_btn.clicked.connect(self.logout)
         
         self.ui.stackedWidget.setCurrentIndex(0)
+
+        self.ui.aiwindow.clicked.connect(self.open_chat)
 
         self.ui.loadfilebtn.clicked.connect(self.select_and_load)
         self.ui.resetdata_btn.clicked.connect(self.delete_data)
@@ -63,6 +71,20 @@ class AdminWindow(QMainWindow):
         self.ui.userstable.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.ui.userstable.verticalHeader().setVisible(False)
         self.ui.userstable.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+
+
+        self._center_window(offset_x=-200)
+        
+    
+    def _center_window(self, offset_x=0, offset_y=0):
+        screen = QApplication.primaryScreen().geometry()
+        window_width = self.width()
+        window_height = self.height()
+        
+        x = (screen.width() - window_width) // 2 + offset_x
+        y = (screen.height() - window_height) // 2 + offset_y
+        
+        self.move(x, y)
         
 
 #скоринг
@@ -134,7 +156,7 @@ class AdminWindow(QMainWindow):
             "max_amount": max_amt,
             "use_dates": self.ui.lastactivitycheck.isChecked(),
             "date_from": self.ui.datefrom.date().toString("yyyy-MM-dd"),
-            "date_to": self.ui.dateto.date().toString("yyyy-MM-dd"),
+            "date_to": self.ui.dateto_3.date().toString("yyyy-MM-dd"),
         }
 
         rows = self.scorer.calculate_churn_table(filters)
@@ -151,7 +173,7 @@ class AdminWindow(QMainWindow):
 
         self.ui.lastactivitycheck.setChecked(False)
         self.ui.datefrom.setDate(QDate(2026, 6, 1))
-        self.ui.dateto.setDate(QDate(2026, 12, 1))
+        self.ui.dateto_3.setDate(QDate(2026, 12, 1))
         self.apply_filters()
 
 #загрузка отчета
@@ -345,6 +367,19 @@ class AdminWindow(QMainWindow):
             
             # Закрываем текущее окно
             self.close()
+
+    def open_chat(self):
+        if self.chat_window is None:
+            self.chat_window = UiChat()
+
+            x = self.geometry().right() + 10
+            y = self.y()  # ← верхний край всего окна (с заголовком)
+        
+            self.chat_window.move(x, y)
+
+        self.chat_window.show()
+        self.chat_window.raise_()
+        self.chat_window.activateWindow()
 
 
 

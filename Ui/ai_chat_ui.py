@@ -63,7 +63,8 @@ class Ui_AiChat(object):
         self.listWidget.setObjectName(u"listWidget")
         self.listWidget.setGeometry(QRect(10, 10, 481, 841))
         self.listWidget.setStyleSheet(u"border: 1px solid rgb(180, 190, 193);\n"
-"border-radius:12px;")
+"\n"
+"color:black;")
 
         self.retranslateUi(AiChat)
 
