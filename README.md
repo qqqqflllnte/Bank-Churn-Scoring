@@ -1,5 +1,3 @@
-# WIP
-
 # 🏦 Система скоринга оттока клиентов банка
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)](https://www.python.org/)
@@ -48,6 +46,6 @@
 - **GUI:** PySide6 (Qt for Python)
 - **База данных:** SQLite3
 - **Обработка данных:** OpenPyXL
-- **Искусственный интеллект:** Ollama API, модель `qwen3.5:9b`
+- **Искусственный интеллект:** модель `qwen3.5:9b`
 
 ---
