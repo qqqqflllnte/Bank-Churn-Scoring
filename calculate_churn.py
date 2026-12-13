@@ -118,8 +118,8 @@ class ChurnScorer:
                 f"{period:.3f}",
                 f"{reg:.3f}",
                 str(cnt),
-                f"{total:,.2f}",
-                f"{avg:,.2f}",
+                f"{total:.2f}",
+                f"{avg:.2f}",
                 last_d,
             ])
         result.sort(key=lambda r: float(r[3]), reverse=True)

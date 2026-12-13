@@ -11,6 +11,7 @@ class UiChat(QWidget):
         self.ui = Ui_AiChat()
         self.ui.setupUi(self)
         self.assistant = AIAssistant()
+        self.setWindowTitle("ИИ-Ассистент")
         self.ui.listWidget.setWordWrap(True)            
         self.ui.listWidget.setResizeMode(QListWidget.ResizeMode.Adjust)
 

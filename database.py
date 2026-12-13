@@ -95,4 +95,12 @@ class Data:
         query = QtSql.QSqlQuery()
         query.exec(f"DELETE FROM users WHERE username = '{username}'")
 
-    
+#todo
+    def get_full_otchet(self):
+        query = QtSql.QSqlQuery(
+            "SELECT risk, COUNT(*) as count, SUM(total_amount) as total_sum FROM clients GROUP BY risk"
+        )
+        logs = []
+        while query.next():
+            logs.append((query.value(0), query.value(1), query.value(2)))
+        return logs

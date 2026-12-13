@@ -3,6 +3,8 @@ import sqlite3
 from Ui.login_ui import Ui_LoginMenu
 import sys
 from admin_window import AdminWindow
+from analyst_window import AnalystWindow
+from manager_window import ManagerWindow
 
 DB_PATH = "db/churn.db"
 
@@ -11,7 +13,7 @@ class LoginWindow(QDialog):
         super().__init__()
         self.ui = Ui_LoginMenu()
         self.ui.setupUi(self)
-
+        self.setWindowTitle(f"Логин")
         self.ui.LoginButton.clicked.connect(self.try_login)
 
     def try_login(self):
